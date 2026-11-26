@@ -4,7 +4,7 @@ const $=(selector,root=document)=>root.querySelector(selector),$$=(selector,root
 const loader=$('#loader'),loadbar=$('.load-line i'),loadpercent=$('#load-percent');
 const finish=()=>{if(loadbar)loadbar.style.transform='scaleX(1)';if(loadpercent)loadpercent.textContent='100%';setTimeout(()=>loader?.classList.add('out'),300)};
 if(loader&&!reduce){const started=performance.now();let done=false;const update=()=>{if(done)return;const p=Math.min(92,Math.round((performance.now()-started)/11));if(loadbar)loadbar.style.transform='scaleX('+(p/100)+')';if(loadpercent)loadpercent.textContent=p+'%';if(p<92)requestAnimationFrame(update)};requestAnimationFrame(update);addEventListener('load',()=>{done=true;finish()},{once:true});setTimeout(()=>{if(!done){done=true;finish()}},1700)}else loader?.remove();
-const button=$('#menu-button');const closeMenu=()=>{document.body.classList.remove('menu-open');button?.setAttribute('aria-expanded','false')};
+const button=$('#menu-button');const closeMenu=()=>{document.body.classList.remove('menu-open');button?.setAttribute('aria-expanded','false');if(button)button.textContent='☰'};
 button?.addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'✕':'☰'});
 $$('#mobile-nav a').forEach(a=>a.addEventListener('click',closeMenu));addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const progress=$('#progress'),bands=$$('.moving-text'),parallax=$$('[data-parallax]'),nav=$('#site-header');let scheduled=false;
