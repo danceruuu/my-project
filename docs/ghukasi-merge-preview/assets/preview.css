@@ -140,3 +140,13 @@ html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
 .footer .gh-social-footer>.linkset{margin-top:10px!important}
 @media(max-width:700px){.footer .gh-social-footer>div:first-child>p{font-size:clamp(21px,4.6vw,29px)!important;line-height:1.52!important}.footer .gh-social-footer>div:first-child>h2{margin-bottom:19px!important}}
 @media(max-width:430px){.footer .gh-social-footer>div:first-child>p{font-size:21px!important;line-height:1.55!important}}
+
+/* Explicit request: the WHOLE social block (large intro + large links) sits directly UNDER the footer title. */
+.footer .footer-top.gh-social-footer{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:25px!important;align-content:start!important;justify-items:stretch!important}
+.footer .footer-top.gh-social-footer>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:100%!important;max-width:1200px!important}
+.footer .footer-top.gh-social-footer>div:first-child>h2{display:block!important;margin:18px 0 20px!important}
+.footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(27px,3.1vw,46px)!important;max-width:1150px!important;line-height:1.4!important;margin:0!important;font-weight:600!important}
+.footer .footer-top.gh-social-footer>.linkset{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
+.footer .footer-top.gh-social-footer>.linkset>a{display:flex!important;align-items:center!important;min-height:102px!important;padding:24px 25px!important;font-size:clamp(19px,1.7vw,25px)!important;font-weight:800!important}
+@media(max-width:800px){.footer .footer-top.gh-social-footer>.linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(24px,4.6vw,33px)!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:87px!important;font-size:clamp(16px,2.6vw,21px)!important;padding:16px!important}}
+@media(max-width:450px){.footer .footer-top.gh-social-footer>div:first-child>p{font-size:24px!important}.footer .footer-top.gh-social-footer>.linkset{gap:9px!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:76px!important;font-size:15px!important;padding:12px!important}}
