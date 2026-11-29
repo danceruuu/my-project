@@ -4,7 +4,7 @@ html.gh-preview-ready{scroll-behavior:smooth}
 .gh-preview-label{position:fixed;z-index:1000;left:14px;bottom:14px;pointer-events:none;border:1px solid #cfff627c;background:#0b0d0ce9;color:#d8ff54;padding:8px 12px;border-radius:30px;font:800 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;box-shadow:0 10px 32px #0008}
 .hero-art .cover-back{display:none!important}
 .hero-art .hero-cover.gh-portrait{top:0!important;left:18%!important;width:min(73%,395px)!important;height:min(100%,480px)!important;max-height:480px;aspect-ratio:3/4!important;transform:rotate(-5deg);border:1px solid #d0ff927d;border-radius:18px!important;box-shadow:0 25px 75px #000d,0 0 58px #b9ff5840;display:block;position:absolute;overflow:hidden;transform-style:preserve-3d;will-change:transform}
-.hero-art .hero-cover.gh-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:scale(1.04);animation:gh-portrait-breathe 9s ease-in-out infinite alternate}
+.hero-art .hero-cover.gh-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:scale(1.04);animation:none!important}
 .hero-art .hero-cover.gh-portrait:hover{box-shadow:0 35px 85px #000d,0 0 70px #b9ff5854}
 .hero-art .hero-cover.gh-portrait::after{background:linear-gradient(150deg,#ffffff20,transparent 25%,#0003)}
 .hero-art .hero-art-code{color:#d5d0e2}
@@ -292,4 +292,24 @@ html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
   transition:none!important
  }
  .hero-art .hero-cover.gh-portrait{transition:none!important}
+}
+
+/* User-requested exact movement: no idle photo animation and no scroll-induced translation. */
+.hero-art .hero-cover.gh-portrait{
+ animation:none!important;
+ transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease!important;
+}
+.hero-art .hero-cover.gh-portrait img{
+ animation:none!important;
+ transform:scale(1.04)!important;
+ transition:none!important;
+}
+.hero-art .hero-cover.gh-portrait:hover{
+ transform:none;
+}
+.hero-art:before,.hero-art:after{
+ animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .hero-cover.gh-portrait{transform:rotate(-5deg)!important;transition:none!important}
 }
