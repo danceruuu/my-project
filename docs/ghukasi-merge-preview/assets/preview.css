@@ -1,0 +1,53 @@
+/* GHUKASI merge-preview: styles layered over the original production CSS. The actual website is unchanged. */
+:root{--gh-accent:#d8ff54}
+html.gh-preview-ready{scroll-behavior:smooth}
+.gh-preview-label{position:fixed;z-index:1000;left:14px;bottom:14px;pointer-events:none;border:1px solid #cfff627c;background:#0b0d0ce9;color:#d8ff54;padding:8px 12px;border-radius:30px;font:800 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;box-shadow:0 10px 32px #0008}
+.hero-art .cover-back{display:none!important}
+.hero-art .hero-cover.gh-portrait{top:0!important;left:18%!important;width:min(73%,395px)!important;height:min(100%,480px)!important;max-height:480px;aspect-ratio:3/4!important;transform:rotate(-5deg);border:1px solid #d0ff927d;border-radius:18px!important;box-shadow:0 25px 75px #000d,0 0 58px #b9ff5840;display:block;position:absolute;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.hero-art .hero-cover.gh-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:scale(1.04);animation:gh-portrait-breathe 9s ease-in-out infinite alternate}
+.hero-art .hero-cover.gh-portrait:hover{box-shadow:0 35px 85px #000d,0 0 70px #b9ff5854}
+.hero-art .hero-cover.gh-portrait::after{background:linear-gradient(150deg,#ffffff20,transparent 25%,#0003)}
+.hero-art .hero-art-code{color:#d5d0e2}
+@keyframes gh-portrait-breathe{to{transform:scale(1.10) translateY(-6px)}}
+.about-art.about-duo{position:relative!important;min-height:490px!important;max-height:none!important;aspect-ratio:1.06!important;padding:12px!important;overflow:hidden!important;display:block!important;width:100%!important}
+.about-art.about-duo img{position:absolute!important;display:block!important;border-radius:11px!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;box-shadow:0 22px 45px #000c!important;background:#0a0b10!important;border:1px solid #ddd5ff43!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s!important;will-change:transform}
+.about-art.about-duo .about-beach{width:49%!important;height:79%!important;left:5%!important;top:7%!important;transform:rotate(-6deg)!important}
+.about-art.about-duo .about-dj{width:49%!important;height:79%!important;right:4%!important;left:auto!important;top:12%!important;transform:rotate(6deg)!important;object-fit:cover!important;object-position:center 28%!important}
+.about-art.about-duo:hover .about-beach{transform:rotate(-3deg) translateY(-8px)!important}
+.about-art.about-duo:hover .about-dj{transform:rotate(3deg) translateY(-8px)!important}
+.about-art.about-duo .art-stamp{z-index:3!important;background:#0b0b13d9;padding:6px 9px;border-radius:4px;bottom:13px!important;left:15px!important}
+.gh-release-wrap,.gh-track-wrap{position:relative;min-width:0}
+.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{display:flex;min-height:330px;height:100%;width:100%;border-radius:10px}
+.release-layout.release-equal-grid>.gh-release-wrap .release-tile img{object-fit:cover}
+.gh-preview-play{position:absolute;z-index:8;right:11px;top:11px;width:43px;height:43px;background:#d8ff54;color:#0c110b;border:1px solid #eaff9a;box-shadow:0 5px 22px #000a;border-radius:50%;display:grid;place-items:center;cursor:pointer;font:900 18px/1 'Space Grotesk',system-ui;transform:translateY(0);transition:transform .25s,background .25s,color .25s}
+.gh-preview-play:hover,.gh-preview-play:focus-visible{transform:scale(1.14);background:#f3ffbf}
+.gh-preview-play:not(.gh-ready){background:#eeeeec;color:#232323;border-color:#d0d2d0}
+.gh-preview-play.gh-playing{background:#fff;color:#111}
+.gh-release-wrap.gh-playing .release-tile:before,.gh-track-wrap.gh-playing .trackimg:before{content:'';position:absolute;inset:0;border:2px solid #d8ff54;z-index:1;pointer-events:none;border-radius:inherit}
+.gh-play-progress{pointer-events:none;position:absolute;z-index:7;bottom:0;left:0;width:100%;height:3px;background:#ffffff18;overflow:hidden}
+.gh-play-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#d8ff54}
+.gh-track-wrap>.track{display:block;height:100%!important}
+.gh-track-wrap .gh-preview-play{right:17px;top:17px;width:35px;height:35px;font-size:16px}
+.gh-track-wrap .gh-play-progress{bottom:0;border-radius:0 0 6px 6px}
+#gh-music-dock{position:fixed;z-index:1002;left:50%;bottom:15px;display:flex;align-items:center;gap:11px;width:min(93vw,530px);border-radius:15px;border:1px solid #baff6480;background:rgba(13,16,15,.94);color:#fff;padding:10px;backdrop-filter:blur(18px);box-shadow:0 15px 60px #000d;transform:translate(-50%,145%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#gh-music-dock.show{transform:translate(-50%,0)}
+#gh-music-dock>img{display:block;width:48px;height:48px;object-fit:cover;border-radius:7px;background:#263329}
+#gh-music-dock .gh-dock-text{flex:1;min-width:0}
+#gh-music-dock strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:800 12px 'Space Grotesk',system-ui}
+#gh-music-dock small{display:block;color:#b4b8b0;font:500 10px 'DM Sans',system-ui;margin-bottom:3px}
+#gh-music-dock input{width:100%;height:9px;accent-color:#d8ff54;cursor:pointer}
+#gh-music-dock button{border:0;border-radius:50%;background:#d8ff54;color:#0e140e;width:36px;height:36px;flex:none;display:grid;place-items:center;font-weight:900}
+#gh-music-dock .gh-close{background:transparent;color:#b6b9b8;width:27px}
+#gh-music-dock .gh-time{font-size:10px;color:#c0c5be;white-space:nowrap}
+.gh-apple-credit{font-size:9px;color:#babdb9;text-align:right}
+#gh-cursor-ring,#gh-cursor-dot{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;opacity:0}
+#gh-cursor-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid #d8ff54;border-radius:50%;box-shadow:0 0 20px #d8ff5440,0 0 0 1px #b0ff4b22 inset;transition:width .25s,height .25s,margin .25s,opacity .2s,background .25s}
+#gh-cursor-dot{width:5px;height:5px;margin:-2.5px;background:#d8ff54;border-radius:50%;transition:opacity .2s}
+#gh-cursor-ring.gh-hover{width:66px;height:66px;margin:-33px 0 0 -33px;background:#d8ff5426}
+@media (hover:hover) and (pointer:fine){html.gh-custom-cursor,html.gh-custom-cursor a,html.gh-custom-cursor button{cursor:none!important}}
+@media(max-width:1200px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:330px}}
+@media(max-width:980px){.about-art.about-duo{height:460px!important;min-height:460px!important;aspect-ratio:1.12!important}}
+@media(max-width:650px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:225px}.hero-art .hero-cover.gh-portrait{left:24%!important;width:min(56%,260px)!important;height:315px!important;top:1%!important}.about-art.about-duo{height:365px!important;min-height:365px!important}.gh-preview-play{width:35px;height:35px;font-size:16px;right:7px;top:7px}.gh-track-wrap .gh-preview-play{right:14px;top:14px;width:31px;height:31px}#gh-music-dock .gh-time{display:none}.gh-preview-label{font-size:8px;bottom:6px;left:7px;opacity:.6}}
+@media(max-width:380px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:180px}.about-art.about-duo{height:295px!important;min-height:295px!important}}
+@media(hover:none){#gh-cursor-ring,#gh-cursor-dot{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-art .hero-cover.gh-portrait img{animation:none}#gh-cursor-ring,#gh-cursor-dot{display:none}html.gh-custom-cursor,html.gh-custom-cursor a,html.gh-custom-cursor button{cursor:revert!important}}
