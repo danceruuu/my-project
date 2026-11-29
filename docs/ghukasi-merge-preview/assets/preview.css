@@ -469,3 +469,43 @@ body:has(#gh-music-dock.show) a.gh-back-to-top{
   }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Preview v16 — shift the GREEN JACKET hero photo visibly to the right. */
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+  transform:translate3d(52px,0,0) rotate(-5deg);
+}
+@media(max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(20px,0,0) rotate(-5deg);}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(52px,0,0) rotate(-5deg)!important;}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(20px,0,0) rotate(-5deg)!important;}
+}
+/* Standalone, repeatable fog reveal for БОЛЬШЕ ЧЕМ РИТМ. */
+.statement h2.gh-fog-target{
+  opacity:0!important;
+  filter:blur(22px)!important;
+  transform:translate3d(0,76px,0) scale(.945)!important;
+  clip-path:inset(0 0 12% 0)!important;
+  transition:opacity 1.05s cubic-bezier(.19,1,.22,1),filter 1.05s cubic-bezier(.19,1,.22,1),transform 1.16s cubic-bezier(.19,1,.22,1),clip-path 1.16s cubic-bezier(.19,1,.22,1)!important;
+  will-change:opacity,filter,transform;
+}
+.statement h2.gh-fog-target.gh-fog-show{
+  opacity:1!important;
+  filter:blur(0)!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  clip-path:inset(0 0 0 0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .statement h2.gh-fog-target,
+  .statement h2.gh-fog-target.gh-fog-show{
+    opacity:1!important;filter:none!important;transform:none!important;
+    clip-path:none!important;transition:none!important;
+  }
+}
