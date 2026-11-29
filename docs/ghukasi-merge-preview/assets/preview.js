@@ -6,15 +6,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const marker=document.createElement('div');marker.className='gh-preview-label';marker.textContent='GHUKASI · ТЕСТОВАЯ ВЕРСИЯ';document.body.append(marker);
 
-// Floating return-to-top button on this preview only (home, artist, catalog, DREAMS).
-const ghTop=document.createElement('button');
-ghTop.className='gh-back-to-top';
-ghTop.type='button';
-ghTop.setAttribute('aria-label','Наверх / Back to top');
-ghTop.setAttribute('title','Наверх / Back to top');
-ghTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 14 7-7 7 7"/><path d="M12 7v13"/></svg>';
-ghTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
-document.body.append(ghTop);
+// The floating return-to-top control is now a native anchor in every preview HTML page.
 
 // DJ Grizli-inspired equalizer motion, built solely for the GHUKASI preview.
 // Different speeds/heights make the neon bars feel alive even before the user starts a preview.
