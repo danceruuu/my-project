@@ -29,9 +29,38 @@ if(ghEq&&ghEqRoot){
 
 // Smooth artist portrait movement without changing the heading or the page structure.
 if(!reduce&&fine){
+ // Large, spring-smoothed photo movement following the pointer across the ENTIRE first screen.
  const portrait=one('.hero-cover.gh-portrait');
- const area=one('.hero-art');
- if(portrait&&area){let raf=0;area.addEventListener('pointermove',e=>{const r=area.getBoundingClientRect(),x=e.clientX/r.width-r.left/r.width-.5,y=e.clientY/r.height-r.top/r.height-.5;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{portrait.style.transform='perspective(1100px) rotate(-5deg) rotateY('+(x*10).toFixed(1)+'deg) rotateX('+(-y*8).toFixed(1)+'deg) translate('+ (x*10).toFixed(1)+'px,'+(y*9).toFixed(1)+'px)'})});area.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);portrait.style.transform=''})}
+ const hero=one('.hero');
+ if(portrait&&hero){
+  let aimX=0,aimY=0,currentX=0,currentY=0,scrollGoal=0,currentScroll=0,raf=0;
+  const schedule=()=>{if(!raf)raf=requestAnimationFrame(animatePortrait)};
+  function animatePortrait(){
+   raf=0;
+   currentX+=(aimX-currentX)*.085;
+   currentY+=(aimY-currentY)*.085;
+   currentScroll+=(scrollGoal-currentScroll)*.095;
+   portrait.style.transform='perspective(1100px) translate3d('+
+     currentX.toFixed(2)+'px,'+(currentY+currentScroll).toFixed(2)+'px,0) '+
+     'rotate(-5deg) rotateY('+(currentX*.21).toFixed(2)+'deg) rotateX('+(-currentY*.22).toFixed(2)+'deg)';
+   if(Math.abs(aimX-currentX)+Math.abs(aimY-currentY)+Math.abs(scrollGoal-currentScroll)>.08)schedule();
+  }
+  hero.addEventListener('pointermove',e=>{
+   const rect=hero.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
+   const x=Math.max(-1,Math.min(1,(e.clientX-rect.left)/rect.width*2-1));
+   const y=Math.max(-1,Math.min(1,(e.clientY-rect.top)/rect.height*2-1));
+   aimX=x*39;aimY=y*25;schedule();
+  },{passive:true});
+  hero.addEventListener('pointerleave',()=>{aimX=0;aimY=0;schedule()});
+  const updateScroll=()=>{
+   const rect=hero.getBoundingClientRect();
+   scrollGoal=Math.max(-34,Math.min(0,rect.top*.085));schedule();
+  };
+  addEventListener('scroll',updateScroll,{passive:true});
+  addEventListener('resize',updateScroll,{passive:true});
+  updateScroll();
+ }
  const ring=document.createElement('span'),dot=document.createElement('span');ring.id='gh-cursor-ring';dot.id='gh-cursor-dot';ring.setAttribute('aria-hidden','true');dot.setAttribute('aria-hidden','true');document.body.append(ring,dot);document.documentElement.classList.add('gh-custom-cursor');
  let mx=-150,my=-150,cx=-150,cy=-150,visible=false;
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ring.style.opacity='1';dot.style.opacity='1';visible=true},{passive:true});
@@ -98,6 +127,35 @@ audio.addEventListener('error',()=>{if(current){current.button.textContent='▶'
 toggle.addEventListener('click',()=>{if(!current)return;if(audio.paused){audio.play().then(()=>{toggle.textContent='❚❚';current.button.textContent='❚❚';current.wrap.classList.add('gh-playing')}).catch(()=>{})}else{audio.pause();toggle.textContent='▶';current.button.textContent='▶';current.wrap.classList.remove('gh-playing')}});
 seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*Number(seek.value)/1000});
 one('#gh-dock-close').addEventListener('click',stop);
+
+/* Smooth scroll transitions inspired by DJ artist sites; no DOM reordering or text changes. */
+if(!reduce&&'IntersectionObserver' in window){
+ const selector=[
+  '.watch-card .watch-copy h2','.watch-card .watch-copy p','.watch-card .visual',
+  '.gh-merged-head h2','.gh-merged-head .gh-merged-world','.gh-merged-intro',
+  '.gh-catalog-shell .controls','.statement .small','.statement .desc',
+  '.about-copy h2','.about-copy .name','.about-copy .copy',
+  '.footer-top .section-tag','.footer-top h2','.footer .gh-footer-ru',
+  '.footer .gh-footer-other','.footer .linkset','.footer-giant'
+ ].join(',');
+ const revealElements=many(selector).filter(el=>!el.classList.contains('gh-scroll-enter'));
+ const cards=many('.gh-catalog-shell .gh-track-wrap');
+ const targets=[...revealElements,...cards];
+ targets.forEach((el,i)=>{
+  el.classList.add('gh-scroll-enter');
+  if(cards.includes(el))el.style.setProperty('--gh-delay',((i%6)*58)+'ms');
+ });
+ document.documentElement.classList.add('gh-scroll-motion');
+ const entryObserver=new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(entry.isIntersecting){
+    entry.target.classList.add('gh-in');
+    observer.unobserve(entry.target);
+   }
+  }
+ },{threshold:.04,rootMargin:'0px 0px -32px 0px'});
+ targets.forEach(el=>entryObserver.observe(el));
+}
 
 /* Keep the footer heading lime-accented after GHUKASI language switching. */
 const ghFooterTitleAccent=document.querySelector('.gh-social-footer h2');
