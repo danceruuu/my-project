@@ -5,6 +5,17 @@ document.documentElement.classList.add('gh-preview-ready');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const marker=document.createElement('div');marker.className='gh-preview-label';marker.textContent='GHUKASI · ТЕСТОВАЯ ВЕРСИЯ';document.body.append(marker);
+
+// Floating return-to-top button on this preview only (home, artist, catalog, DREAMS).
+const ghTop=document.createElement('button');
+ghTop.className='gh-back-to-top';
+ghTop.type='button';
+ghTop.setAttribute('aria-label','Наверх / Back to top');
+ghTop.setAttribute('title','Наверх / Back to top');
+ghTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 14 7-7 7 7"/><path d="M12 7v13"/></svg>';
+ghTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+document.body.append(ghTop);
+
 // DJ Grizli-inspired equalizer motion, built solely for the GHUKASI preview.
 // Different speeds/heights make the neon bars feel alive even before the user starts a preview.
 const ghEq=document.getElementById('gh-hero-eq-bars');
@@ -34,7 +45,7 @@ if(!reduce&&fine){
  const portrait=one('.hero-cover.gh-portrait');
  const hero=one('.hero');
  if(portrait&&hero){
-  const neutral='translate3d(0,0,0)';
+  const neutral='translate3d('+(window.innerWidth<=650?8:14)+'px,0,0) rotate(-5deg)';
   portrait.style.transform=neutral;
   hero.addEventListener('pointermove',e=>{
    if(e.pointerType==='touch')return;
@@ -42,7 +53,7 @@ if(!reduce&&fine){
    if(!rect.width||!rect.height)return;
    const x=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));
    const y=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));
-   portrait.style.transform='translate3d('+(x*22).toFixed(1)+'px,'+(y*16).toFixed(1)+'px,0)';
+   portrait.style.transform='translate3d('+((window.innerWidth<=650?8:14)+x*22).toFixed(1)+'px,'+(y*16).toFixed(1)+'px,0) rotate(-5deg)';
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{portrait.style.transform=neutral});
  }
