@@ -243,3 +243,53 @@ html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
  .footer .gh-social-footer .gh-service-arrow{font-size:15px}
  .footer .gh-social-footer .gh-service-name{font-size:12px}
 }
+
+/* Preview v9: DJ-style motion upgrade, preserving ALL GHUKASI sections and layout. */
+@media (hover:hover) and (pointer:fine){
+ .hero-art .hero-cover.gh-portrait{
+  transition:box-shadow .5s ease!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden;
+  will-change:transform
+ }
+ .hero-art .hero-cover.gh-portrait:hover{box-shadow:0 38px 98px #000e,0 0 88px #b8ff5852!important}
+}
+.gh-scroll-motion .gh-scroll-enter{
+ opacity:0;
+ transform:translate3d(0,48px,0) scale(.985);
+ filter:blur(5px);
+ transition:
+   opacity .9s cubic-bezier(.19,1,.22,1) var(--gh-delay,0ms),
+   transform 1.05s cubic-bezier(.19,1,.22,1) var(--gh-delay,0ms),
+   filter .9s ease var(--gh-delay,0ms);
+ will-change:opacity,transform;
+}
+.gh-scroll-motion .gh-scroll-enter.gh-in{
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+ filter:blur(0);
+}
+.gh-scroll-motion .gh-catalog-shell .gh-track-wrap.gh-scroll-enter{
+ transform:translate3d(0,28px,0) scale(.94)
+}
+.gh-scroll-motion .gh-catalog-shell .gh-track-wrap.gh-scroll-enter.gh-in{
+ transform:translate3d(0,0,0) scale(1)
+}
+.gh-scroll-motion .gh-merged-head h2.gh-scroll-enter,
+.gh-scroll-motion .about-copy h2.gh-scroll-enter,
+.gh-scroll-motion .footer-top h2.gh-scroll-enter{
+ clip-path:inset(0 0 15% 0);
+ transition:opacity .9s cubic-bezier(.19,1,.22,1),transform 1.08s cubic-bezier(.19,1,.22,1),clip-path 1.08s cubic-bezier(.19,1,.22,1),filter .9s ease
+}
+.gh-scroll-motion .gh-merged-head h2.gh-in,
+.gh-scroll-motion .about-copy h2.gh-in,
+.gh-scroll-motion .footer-top h2.gh-in{clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){
+ .gh-scroll-motion .gh-scroll-enter,
+ .gh-scroll-motion .gh-scroll-enter.gh-in{
+  opacity:1!important;transform:none!important;
+  filter:none!important;clip-path:none!important;
+  transition:none!important
+ }
+ .hero-art .hero-cover.gh-portrait{transition:none!important}
+}
