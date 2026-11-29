@@ -169,3 +169,27 @@ html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
 }
 @media(max-width:520px){.footer .gh-social-footer .gh-footer-line-b{margin-top:12px!important}}
+
+/* Unified GHUKASI headline identity: white first line, signature acid-lime second line. */
+.footer .gh-social-footer h2{
+ background:none!important;color:#f7f7f3!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+ -webkit-text-fill-color:#f7f7f3!important;
+}
+.footer .gh-social-footer h2 em{
+ display:inline-block!important;font-style:normal!important;
+ color:var(--acid,#d8ff54)!important;-webkit-text-fill-color:var(--acid,#d8ff54)!important;
+}
+.footer .gh-social-footer .gh-footer-line-a,
+.footer .gh-social-footer .gh-footer-line-b{color:#d9d8e0!important}
+.footer .gh-social-footer .gh-footer-line-b strong,
+.footer .gh-social-footer .gh-footer-line-a strong,
+.footer .gh-social-footer .gh-footer-line-b b{
+ color:var(--acid,#d8ff54)!important;
+ -webkit-text-fill-color:var(--acid,#d8ff54)!important
+}
+.footer .gh-social-footer>div:first-child>p:not(.gh-footer-ru){
+ background:none!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+ color:#d9d8e0!important;-webkit-text-fill-color:#d9d8e0!important;
+}
