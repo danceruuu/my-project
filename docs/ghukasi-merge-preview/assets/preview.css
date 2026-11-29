@@ -193,3 +193,53 @@ html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
  -webkit-background-clip:initial!important;background-clip:initial!important;
  color:#d9d8e0!important;-webkit-text-fill-color:#d9d8e0!important;
 }
+
+/* Preview service cards: real inline SVG logos from the original GHUKASI design. */
+.footer .gh-social-footer .gh-footer-other{display:none!important}
+html[lang^="en"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="en"],
+html[lang="he"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="he"],
+html[lang="hy"] .footer .gh-social-footer .gh-footer-other[data-gh-lang="hy"]{
+ display:block!important
+}
+html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
+.footer .gh-social-footer .gh-footer-other strong{
+ color:var(--acid,#d8ff54)!important;
+ -webkit-text-fill-color:var(--acid,#d8ff54)!important;
+ font-weight:900!important
+}
+.footer .gh-social-footer .linkset .gh-service-link{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:18px!important
+}
+.footer .gh-social-footer .gh-service-icon{
+ display:inline-grid;place-items:center;flex:0 0 60px;width:60px;height:60px;
+ border-radius:15px;background:var(--service-color,#3d4c4b);
+ color:#fff;box-shadow:0 6px 23px #0005;
+ transition:transform .3s ease,box-shadow .3s ease;
+}
+.footer .gh-social-footer .gh-service-icon svg{
+ display:block;width:35px;height:35px;fill:currentColor
+}
+.footer .gh-social-footer .gh-service-link:hover .gh-service-icon{
+ transform:scale(1.08) rotate(-4deg);box-shadow:0 8px 28px #0008
+}
+.footer .gh-social-footer .gh-service-name{
+ display:inline-block;flex:1;min-width:0;
+ font-weight:900;letter-spacing:.025em
+}
+.footer .gh-social-footer .gh-service-arrow{
+ flex:none;font-size:22px;line-height:1;color:var(--acid,#d8ff54)
+}
+@media(max-width:800px){
+ .footer .gh-social-footer .linkset .gh-service-link{gap:12px!important}
+ .footer .gh-social-footer .gh-service-icon{flex-basis:49px;width:49px;height:49px;border-radius:12px}
+ .footer .gh-social-footer .gh-service-icon svg{width:28px;height:28px}
+ .footer .gh-social-footer .gh-service-arrow{font-size:18px}
+}
+@media(max-width:450px){
+ .footer .gh-social-footer .linkset .gh-service-link{gap:8px!important}
+ .footer .gh-social-footer .gh-service-icon{flex-basis:40px;width:40px;height:40px;border-radius:10px}
+ .footer .gh-social-footer .gh-service-icon svg{width:23px;height:23px}
+ .footer .gh-social-footer .gh-service-arrow{font-size:15px}
+ .footer .gh-social-footer .gh-service-name{font-size:12px}
+}
