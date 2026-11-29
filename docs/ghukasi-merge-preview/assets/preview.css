@@ -131,3 +131,12 @@ html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
 .gh-merged-head .gh-merged-world{margin-top:5px}
 @media(max-width:850px){.footer .gh-social-footer .linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .gh-social-footer .linkset a{min-height:64px!important;padding:13px 16px!important}.gh-hero-equalizer{bottom:9px!important}}
 @media(max-width:520px){.footer .gh-social-footer .linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.footer .gh-social-footer .linkset a{min-height:63px!important;padding:13px 11px!important;font-size:12px!important}.gh-social-footer h2{font-size:clamp(42px,12vw,67px)!important}.gh-social-footer>div:first-child>p{font-size:16px!important}.gh-hero-equalizer{bottom:6px!important}}
+
+/* Requested final footer typography: large statement directly below FOLLOW THE SOUND. Preview only. */
+.footer .gh-social-footer>div:first-child{width:100%!important;max-width:1170px!important}
+.footer .gh-social-footer>div:first-child>h2{margin-bottom:23px!important}
+.footer .gh-social-footer>div:first-child>p{width:100%!important;max-width:1040px!important;font-size:clamp(23px,2.55vw,36px)!important;line-height:1.46!important;font-weight:600!important;letter-spacing:-.025em!important;color:#efedf4!important;margin:0 0 3px!important}
+.footer .gh-social-footer>div:first-child>.gh-footer-ru{color:#e8e7ed!important}
+.footer .gh-social-footer>.linkset{margin-top:10px!important}
+@media(max-width:700px){.footer .gh-social-footer>div:first-child>p{font-size:clamp(21px,4.6vw,29px)!important;line-height:1.52!important}.footer .gh-social-footer>div:first-child>h2{margin-bottom:19px!important}}
+@media(max-width:430px){.footer .gh-social-footer>div:first-child>p{font-size:21px!important;line-height:1.55!important}}
