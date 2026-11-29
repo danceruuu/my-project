@@ -51,3 +51,10 @@ html.gh-preview-ready{scroll-behavior:smooth}
 @media(max-width:380px){.release-layout.release-equal-grid>.gh-release-wrap>.release-tile{min-height:180px}.about-art.about-duo{height:295px!important;min-height:295px!important}}
 @media(hover:none){#gh-cursor-ring,#gh-cursor-dot{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-art .hero-cover.gh-portrait img{animation:none}#gh-cursor-ring,#gh-cursor-dot{display:none}html.gh-custom-cursor,html.gh-custom-cursor a,html.gh-custom-cursor button{cursor:revert!important}}
+
+/* Keep the original catalog grids working even when player buttons are added alongside cards. */
+.gh-track-wrap:has(> .track[hidden]),.gh-song-wrap:has(> .song[hidden]){display:none!important}
+.gh-song-wrap{position:relative;min-width:0}.gh-song-wrap>.song{display:block;height:100%!important}
+.gh-song-wrap .gh-preview-play{width:35px;height:35px;top:16px;right:16px}
+.gh-song-wrap .gh-play-progress{bottom:0}
+@media(max-width:650px){.gh-song-wrap .gh-preview-play{top:13px;right:13px;width:31px;height:31px}}
