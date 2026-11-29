@@ -1,0 +1,146 @@
+
+/* GHUKASI / NIGHT DRIVE. Cinematic afterhours — no new content, same website. */
+:root{--acid:#8ff3ec!important;--gh-accent:#8ff3ec!important}
+html{background:#050b14;scroll-behavior:smooth}
+body{background:#050b14!important;color:#eff7f6!important}
+::selection{background:#8ff3ec;color:#05141a}
+.header{background:#060e19e9!important;border-bottom:1px solid #65b8ba38!important;backdrop-filter:blur(22px)}
+.header .logo .logo-o,.header nav a:hover{color:#8ff3ec!important}
+.header-cta,.btn.primary,.gh-preview-play.gh-ready{
+ background:#8ff3ec!important;color:#07151d!important;border-color:#8ff3ec!important;
+}
+.header .lang-control{border-color:#3a6668!important}
+.hero{position:relative!important;min-height:860px!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 72% 46%,#1b6d7960,transparent 43%),
+ radial-gradient(ellipse at 2% 77%,#27477552,transparent 54%),#050b14!important}
+.hero:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,transparent 0 170px,#d9ffff08 171px 172px);
+ mask-image:linear-gradient(to bottom,transparent,#000b 30%,#000c 75%,transparent);filter:none!important;z-index:0}
+.hero:after{background:radial-gradient(#bbeef625 .7px,transparent 1.2px)!important;background-size:23px 23px!important;opacity:.18!important}
+.hero-topline{padding-top:43px!important;border-top:0;position:relative;z-index:4}
+.hero-topline .top-dot{background:#8ff3ec!important;box-shadow:0 0 12px #8ff3ec!important}
+.hero-word{font-size:clamp(130px,20.8vw,360px)!important;
+ letter-spacing:-.112em!important;white-space:nowrap!important;
+ color:#e6f6ff!important;opacity:.18!important;transform:translateX(-2%);margin:7px 0 -68px!important;
+ text-shadow:0 0 80px #42cfe133!important;pointer-events:none}
+.hero-word .accent{color:#8ff3ec!important}
+.hero-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;
+ gap:0!important;max-width:1550px!important;align-items:center!important;
+ padding-bottom:114px!important;position:relative;z-index:5}
+.hero-copy{padding-top:4px!important;max-width:740px}
+.hero-copy .eyebrow{font-size:11px!important;color:#8ff3ec!important;letter-spacing:.23em!important}
+.hero-copy h1{font-size:clamp(66px,7.4vw,128px)!important;
+ line-height:.90!important;letter-spacing:-.095em!important;
+ color:#f6ffff!important;text-shadow:0 20px 65px #0008}
+.hero-copy h1 em{color:#8ff3ec!important}
+.hero-copy .description{font-size:clamp(16px,1.4vw,20px)!important;
+ line-height:1.73!important;max-width:480px!important;color:#bfd4d8!important}
+.hero-copy .identity{color:#8ea6b5!important}
+.hero-art{height:565px!important;isolation:isolate}
+.hero-art:before{width:88%;border-color:#7ee2e846!important;box-shadow:0 0 0 38px #87f5ed0e,0 0 0 80px #78dff005!important}
+.hero-art:after{background:radial-gradient(ellipse,#48cccf35,transparent 68%)!important}
+.hero-art .hero-cover.gh-portrait{top:3%!important;left:29%!important;
+ width:min(73%,460px)!important;height:min(94%,550px)!important;
+ border:1px solid #abffff5a!important;border-radius:24px!important;
+ box-shadow:0 35px 100px #000c,0 0 85px #67e6e72b!important}
+.hero-art .hero-cover.gh-portrait img{filter:contrast(1.06) saturate(.92)}
+.hero-label{background:#8ff3ec!important;color:#08212a!important;right:-1%!important;
+ border-radius:2px!important}
+.hero-bottom{border-top:1px solid #b9f5ee31;padding-top:20px!important}
+.hero-bottom .scroll{color:#8ff3ec!important}
+.gh-hero-equalizer{bottom:13px!important;opacity:.58!important}
+.gh-eq-bar{background:linear-gradient(to top,#277d8580,#8ff3eccb,#d8ffffa5)!important;
+ box-shadow:0 -5px 16px #75e6ef30!important}
+.sound-ribbon{background:#0a1a28!important;border-color:#385867!important;color:#8bced7!important;
+ padding:9px 0!important}
+.sound-ribbon .ribbon-track{font-weight:700!important;letter-spacing:.14em!important}
+.watch{background:#070d17!important;padding:95px 0!important}
+.watch-card,.youtube-channel-card{border:1px solid #52848a6b!important;border-radius:24px!important;
+ background:linear-gradient(112deg,#0f2734,#08121c)!important;
+ overflow:hidden!important;box-shadow:0 30px 70px #0005!important}
+.watch-copy h2 em,.watch-copy .section-tag{color:#8ff3ec!important}
+.releases.gh-merged-music{background:
+ radial-gradient(ellipse at 74% 12%,#1e657630,transparent 54%),#070f1c!important;
+ padding:105px 0!important}
+.gh-merged-head{grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr)!important}
+.gh-merged-head h2{font-size:clamp(58px,7.5vw,132px)!important;
+ letter-spacing:-.09em!important;color:#f4fafa!important}
+.gh-merged-head h2 em,.gh-merged-world strong{color:#8ff3ec!important}
+.gh-merged-intro{color:#abbec7!important}
+.gh-catalog-shell .controls{background:#101f2d!important;border:1px solid #38616b!important;
+ border-radius:17px!important;padding:17px!important}
+.gh-catalog-shell .controls input,.gh-catalog-shell .controls select{background:#07121e!important;
+ border-color:#38606b!important;color:#e3f4f7!important}
+.gh-catalog-shell .controls button{background:#1a2b37!important;
+ border-color:#44606e!important;color:#ccdde7!important}
+.gh-catalog-shell .controls button.active{background:#8ff3ec!important;color:#041b22!important;
+ border-color:#8ff3ec!important}
+.gh-catalog-shell .trackgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:17px!important}
+.gh-catalog-shell .gh-track-wrap>.track{background:#0e1d2a!important;
+ border:1px solid #294753!important;border-radius:17px!important;
+ padding:10px 10px 16px!important;box-shadow:0 15px 40px #0004!important}
+.gh-catalog-shell .gh-track-wrap:hover>.track{background:#162938!important;border-color:#8ff3ec!important}
+.gh-catalog-shell .gh-track-wrap .trackimg{border-radius:12px!important}
+.gh-catalog-shell .gh-preview-play,.gh-song-wrap .gh-preview-play{background:#8ff3ec!important;
+ border-color:#8ff3ec!important;color:#092027!important}
+.gh-play-progress i{background:#8ff3ec!important}
+#gh-music-dock{background:#091923ee!important;border-color:#69c4c6!important}
+#gh-music-dock button{background:#8ff3ec!important;color:#101c23!important}
+.statement{background:radial-gradient(ellipse at 52% 45%,#164a536e,#08131f 60%,#050b12)!important;
+ border-color:#2d5966!important;padding:142px 0!important}
+.statement:before{background:repeating-linear-gradient(90deg,transparent 0 135px,#defbff08 136px 137px)!important}
+.statement h2{font-size:clamp(70px,11.3vw,171px)!important;letter-spacing:-.1em!important}
+.statement h2 em{color:#8ff3ec!important}
+.statement .desc{color:#b2ced4!important}
+.about{background:#07111c!important;padding:110px 0!important}
+.about-copy h2 em,.about-copy .section-tag{color:#8ff3ec!important}
+.about-art.about-duo img{border-color:#69bdb958!important;border-radius:18px!important}
+.footer{background:#040a12!important;border-top:1px solid #305968!important}
+.footer .gh-social-footer h2{background:linear-gradient(104deg,#f4feff,#a9e8e5 57%,#5fa9d3)!important;
+ -webkit-background-clip:text!important;background-clip:text!important}
+.footer .gh-social-footer>.linkset>a.gh-service-link{
+ background:linear-gradient(115deg,#10212a,#09121d)!important;border-color:#355764!important;
+ border-radius:12px!important}
+.footer .gh-social-footer>.linkset>a.gh-service-link:hover{border-color:#8ff3ec!important}
+.footer .gh-social-footer .gh-service-arrow{color:#8ff3ec!important}
+#gh-float-top{background:#0b232b!important;border-color:#8ff3ec!important;color:#8ff3ec!important}
+.sub-hero{background:radial-gradient(ellipse at 80% 45%,#195764aa,#091421 64%)!important;
+ border-color:#385d6b!important}
+.sub-hero h1 em,.sub-section h2 em{color:#8ff3ec!important}
+.sub-hero .hero-artwork:after{background:#8ff3ec!important;color:#082027!important}
+.sub-section{background:#07121c!important;color:#edfafa!important}
+.bio-identity-card{background:#12303c!important;border-color:#37606b!important}
+body.gh-music-page .discography-page{background:#07101b!important;color:#f1faf8!important}
+body.gh-music-page .discography-page .page-title em{color:#8ff3ec!important}
+body.gh-music-page .discography-page .controls{background:#10212d!important;border-color:#34626b!important}
+body.gh-music-page .discography-page .filter button.active{background:#8ff3ec!important;border-color:#8ff3ec!important;color:#072022!important}
+body.gh-music-page .discography-page .song{background:#10222f!important;border-color:#31505d!important}
+body.gh-music-page .discography-page .song:hover{background:#152d3a!important;border-color:#8ff3ec!important}
+body.gh-music-page .discography-page .song .arrow{background:#8ff3ec!important;color:#092328!important}
+.album-hero{background:radial-gradient(ellipse at 80% 50%,#20647480,#08141e 72%)!important}
+.album-title em,.section-heading em{color:#8ff3ec!important}
+.album-actions .primary{background:#8ff3ec!important;color:#08242a!important}
+.track-section{background:#07121c!important}
+.track-list .track:hover{background:#142733!important}
+.album-bottom{background:#0a1d28!important}
+@media(max-width:1240px){.gh-catalog-shell .trackgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ .hero{min-height:auto!important}
+ .hero-body{grid-template-columns:1fr!important;gap:10px!important;padding-bottom:85px!important}
+ .hero-art{order:1!important;height:490px!important}
+ .hero-copy{order:2!important;padding-top:0!important}
+ .hero-word{margin-bottom:-14px!important;font-size:20vw!important}
+ .hero-copy h1{font-size:clamp(60px,11vw,94px)!important}
+ .gh-merged-head{grid-template-columns:1fr!important}
+ .gh-catalog-shell .trackgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ .hero-art{height:360px!important}
+ .hero-art .hero-cover.gh-portrait{left:29%!important;width:min(60%,290px)!important;height:345px!important}
+ .hero-copy h1{font-size:clamp(46px,12vw,72px)!important}
+ .hero-word{margin:26px 0 15px!important}
+ .gh-catalog-shell .trackgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .statement{padding:90px 0!important}
+ .statement h2{font-size:clamp(53px,13vw,78px)!important}
+ .releases.gh-merged-music{padding:70px 0!important}
+}
