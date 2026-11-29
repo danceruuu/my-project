@@ -509,3 +509,117 @@ body:has(#gh-music-dock.show) a.gh-back-to-top{
     clip-path:none!important;transition:none!important;
   }
 }
+
+/* GHUKASI alternate concept themes; only activated with ?look=ultraviolet or ?look=copper.
+   Both are visual treatments of the SAME existing website. */
+html[data-gh-look="ultraviolet"]{--acid:#b5a1ff;--gh-accent:#b5a1ff;--violet:#927bff;--pink:#6fd0f5;--white:#f1f0ff}
+html[data-gh-look="ultraviolet"] body{background:#0a091b!important;color:#f4f1ff}
+html[data-gh-look="ultraviolet"] .header{background:#0d0b20eb!important;border-bottom-color:#8272b74a!important}
+html[data-gh-look="ultraviolet"] .logo .logo-o,
+html[data-gh-look="ultraviolet"] .hero-word .accent,
+html[data-gh-look="ultraviolet"] .hero-copy h1 em,
+html[data-gh-look="ultraviolet"] .gh-merged-head h2 em,
+html[data-gh-look="ultraviolet"] .gh-merged-world strong,
+html[data-gh-look="ultraviolet"] .statement h2 em,
+html[data-gh-look="ultraviolet"] .section-tag{color:#bba7ff!important}
+html[data-gh-look="ultraviolet"] .hero{
+ background:radial-gradient(ellipse at 76% 43%,#53418b91 0%,transparent 57%),
+ radial-gradient(ellipse at 5% 85%,#174e6657 0%,transparent 54%),#090a1b!important
+}
+html[data-gh-look="ultraviolet"] .hero-word{letter-spacing:-.103em;color:#ebe9ff;text-shadow:0 15px 55px #957aff38}
+html[data-gh-look="ultraviolet"] .hero-copy h1{letter-spacing:-.077em}
+html[data-gh-look="ultraviolet"] .hero-copy .eyebrow,
+html[data-gh-look="ultraviolet"] .hero-bottom .scroll{color:#c0afff!important}
+html[data-gh-look="ultraviolet"] .btn.primary,
+html[data-gh-look="ultraviolet"] .gh-preview-play.gh-ready,
+html[data-gh-look="ultraviolet"] .gh-catalog-shell .controls button.active{
+ background:#b5a1ff!important;border-color:#b5a1ff!important;color:#0c0922!important
+}
+html[data-gh-look="ultraviolet"] .hero-label{background:#b5a1ff!important;color:#0c0922!important}
+html[data-gh-look="ultraviolet"] .gh-hero-equalizer .gh-eq-bar{
+ background:linear-gradient(to top,#55539a77,#b1a2ffdd,#68d4ffb0)!important;
+ box-shadow:0 -5px 18px #ab9fff26!important
+}
+html[data-gh-look="ultraviolet"] .sound-ribbon{background:#1e1936!important;color:#c4b7ff!important;border-color:#7161ad66!important}
+html[data-gh-look="ultraviolet"] .gh-merged-music,
+html[data-gh-look="ultraviolet"] .releases{
+ background:radial-gradient(ellipse at 85% 20%,#483b7e59,transparent 58%),#0d0b1f!important
+}
+html[data-gh-look="ultraviolet"] .gh-catalog-shell .controls{
+ background:#1b1731!important;border-color:#5e4c89!important;border-radius:7px!important
+}
+html[data-gh-look="ultraviolet"] .gh-catalog-shell .gh-track-wrap>.track{
+ background:#19152d!important;border-color:#574678!important;border-radius:6px!important
+}
+html[data-gh-look="ultraviolet"] .gh-catalog-shell .gh-track-wrap:hover>.track{
+ border-color:#b5a1ff!important;background:#26203e!important
+}
+html[data-gh-look="ultraviolet"] .statement{
+ background:radial-gradient(ellipse at 55% 45%,#433477,#17122c 72%)!important;border-color:#6c529d!important
+}
+html[data-gh-look="ultraviolet"] .about{background:#100d24!important}
+html[data-gh-look="ultraviolet"] .footer{background:#0c0a1b!important}
+html[data-gh-look="ultraviolet"] .footer .gh-social-footer h2{
+ background:linear-gradient(115deg,#f5f5ff,#c3b2ff 63%,#69d7f8)!important;
+ -webkit-background-clip:text!important;background-clip:text!important
+}
+html[data-gh-look="ultraviolet"] .footer .gh-social-footer .linkset a{
+ background:linear-gradient(145deg,#201a39,#101024)!important;border-color:#5f527e!important;border-radius:6px!important
+}
+html[data-gh-look="ultraviolet"] #gh-float-top{background:#30264b!important;border-color:#b2a0fd!important;color:#e3d9ff!important}
+
+html[data-gh-look="copper"]{--acid:#f3c382;--gh-accent:#f3c382;--violet:#c88659;--pink:#f8ad71;--white:#fff4e5}
+html[data-gh-look="copper"] body{background:#120d0a!important;color:#fff1e2}
+html[data-gh-look="copper"] .header{background:#120e0beb!important;border-bottom-color:#85573370!important}
+html[data-gh-look="copper"] .logo .logo-o,
+html[data-gh-look="copper"] .hero-word .accent,
+html[data-gh-look="copper"] .hero-copy h1 em,
+html[data-gh-look="copper"] .gh-merged-head h2 em,
+html[data-gh-look="copper"] .gh-merged-world strong,
+html[data-gh-look="copper"] .statement h2 em,
+html[data-gh-look="copper"] .section-tag{color:#f3c382!important}
+html[data-gh-look="copper"] .hero{
+ background:radial-gradient(ellipse at 76% 48%,#80401c94 0%,transparent 58%),
+ radial-gradient(ellipse at 14% 88%,#5e321859 0%,transparent 60%),#140b0a!important
+}
+html[data-gh-look="copper"] .hero-word{letter-spacing:-.093em;color:#ffeddd;text-shadow:0 14px 65px #b971344f}
+html[data-gh-look="copper"] .hero-copy h1{letter-spacing:-.06em}
+html[data-gh-look="copper"] .hero-copy .eyebrow,
+html[data-gh-look="copper"] .hero-bottom .scroll{color:#f0bb7e!important}
+html[data-gh-look="copper"] .btn.primary,
+html[data-gh-look="copper"] .gh-preview-play.gh-ready,
+html[data-gh-look="copper"] .gh-catalog-shell .controls button.active{
+ background:#f3c382!important;border-color:#f3c382!important;color:#271407!important
+}
+html[data-gh-look="copper"] .hero-label{background:#f3c382!important;color:#271407!important}
+html[data-gh-look="copper"] .gh-hero-equalizer .gh-eq-bar{
+ background:linear-gradient(to top,#8c452867,#f7b96cde,#ffedab91)!important;
+ box-shadow:0 -7px 22px #de995933!important
+}
+html[data-gh-look="copper"] .sound-ribbon{background:#302016!important;color:#d6ad82!important;border-color:#865b3f80!important}
+html[data-gh-look="copper"] .gh-merged-music,
+html[data-gh-look="copper"] .releases{
+ background:radial-gradient(ellipse at 83% 18%,#7b452646,transparent 58%),#170f0d!important
+}
+html[data-gh-look="copper"] .gh-catalog-shell .controls{
+ background:#2b1c16!important;border-color:#70482f!important;border-radius:16px!important
+}
+html[data-gh-look="copper"] .gh-catalog-shell .gh-track-wrap>.track{
+ background:#241813!important;border-color:#765037!important;border-radius:15px!important
+}
+html[data-gh-look="copper"] .gh-catalog-shell .gh-track-wrap:hover>.track{
+ border-color:#e6b17b!important;background:#39251b!important
+}
+html[data-gh-look="copper"] .statement{
+ background:radial-gradient(ellipse at 50% 48%,#63351f,#1d100e 76%)!important;border-color:#94552d!important
+}
+html[data-gh-look="copper"] .about{background:#19110e!important}
+html[data-gh-look="copper"] .footer{background:#130c0b!important}
+html[data-gh-look="copper"] .footer .gh-social-footer h2{
+ background:linear-gradient(105deg,#fff3e6,#edbb87 62%,#c87b4b)!important;
+ -webkit-background-clip:text!important;background-clip:text!important
+}
+html[data-gh-look="copper"] .footer .gh-social-footer .linkset a{
+ background:linear-gradient(145deg,#302018,#1b120f)!important;border-color:#71503d!important;border-radius:14px!important
+}
+html[data-gh-look="copper"] #gh-float-top{background:#3c271a!important;border-color:#e0af79!important;color:#ffe0a5!important}
