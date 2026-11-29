@@ -34,7 +34,7 @@ if(!reduce&&fine){
  const portrait=one('.hero-cover.gh-portrait');
  const hero=one('.hero');
  if(portrait&&hero){
-  const neutral='perspective(1100px) translate3d(0,0,0) rotate(-5deg) rotateX(0deg) rotateY(0deg)';
+  const neutral='translate3d(0,0,0)';
   portrait.style.transform=neutral;
   hero.addEventListener('pointermove',e=>{
    if(e.pointerType==='touch')return;
@@ -42,7 +42,7 @@ if(!reduce&&fine){
    if(!rect.width||!rect.height)return;
    const x=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));
    const y=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));
-   portrait.style.transform='perspective(1100px) translate3d('+(x*30).toFixed(1)+'px,'+(y*21).toFixed(1)+'px,0) rotate(-5deg) rotateY('+(x*8.5).toFixed(1)+'deg) rotateX('+(-y*7).toFixed(1)+'deg)';
+   portrait.style.transform='translate3d('+(x*22).toFixed(1)+'px,'+(y*16).toFixed(1)+'px,0)';
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{portrait.style.transform=neutral});
  }
@@ -131,14 +131,17 @@ if(!reduce&&'IntersectionObserver' in window){
   if(cards.includes(el))el.style.setProperty('--gh-delay',((i%6)*58)+'ms');
  });
  document.documentElement.classList.add('gh-scroll-motion');
- const entryObserver=new IntersectionObserver((entries,observer)=>{
+ const entryObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
    if(entry.isIntersecting){
     entry.target.classList.add('gh-in');
-    observer.unobserve(entry.target);
+   }else if(entry.boundingClientRect.top > window.innerHeight * .76){
+    // Reset ONLY after scrolling back above this element; reveals replay on the next downward scroll.
+    // Leave elements visible when they exit through the top to prevent flashing on the way down.
+    entry.target.classList.remove('gh-in');
    }
   }
- },{threshold:.04,rootMargin:'0px 0px -32px 0px'});
+ },{threshold:.055,rootMargin:'0px 0px -54px 0px'});
  targets.forEach(el=>entryObserver.observe(el));
 }
 
