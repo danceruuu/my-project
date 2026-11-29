@@ -98,4 +98,22 @@ audio.addEventListener('error',()=>{if(current){current.button.textContent='▶'
 toggle.addEventListener('click',()=>{if(!current)return;if(audio.paused){audio.play().then(()=>{toggle.textContent='❚❚';current.button.textContent='❚❚';current.wrap.classList.add('gh-playing')}).catch(()=>{})}else{audio.pause();toggle.textContent='▶';current.button.textContent='▶';current.wrap.classList.remove('gh-playing')}});
 seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*Number(seek.value)/1000});
 one('#gh-dock-close').addEventListener('click',stop);
+
+/* Keep the footer heading lime-accented after GHUKASI language switching. */
+const ghFooterTitleAccent=document.querySelector('.gh-social-footer h2');
+if(ghFooterTitleAccent){
+ const refreshLimeTitle=()=>{
+  if(ghFooterTitleAccent.querySelector('em'))return;
+  const separator=ghFooterTitleAccent.querySelector('br');
+  if(!separator)return;
+  const following=[];
+  for(let node=separator.nextSibling;node;node=node.nextSibling)following.push(node);
+  if(!following.length)return;
+  const accent=document.createElement('em');separator.after(accent);
+  following.forEach(node=>accent.append(node));
+ };
+ const titleObserver=new MutationObserver(refreshLimeTitle);
+ titleObserver.observe(ghFooterTitleAccent,{childList:true});
+ refreshLimeTitle();
+}
 })();
