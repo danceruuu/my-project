@@ -29,37 +29,22 @@ if(ghEq&&ghEqRoot){
 
 // Smooth artist portrait movement without changing the heading or the page structure.
 if(!reduce&&fine){
- // Large, spring-smoothed photo movement following the pointer across the ENTIRE first screen.
+ // GHUKASI reference motion: the photo moves ONLY on real pointer movement.
+ // No time-based breathing, no scroll parallax, no autonomous animation loop.
  const portrait=one('.hero-cover.gh-portrait');
  const hero=one('.hero');
  if(portrait&&hero){
-  let aimX=0,aimY=0,currentX=0,currentY=0,scrollGoal=0,currentScroll=0,raf=0;
-  const schedule=()=>{if(!raf)raf=requestAnimationFrame(animatePortrait)};
-  function animatePortrait(){
-   raf=0;
-   currentX+=(aimX-currentX)*.085;
-   currentY+=(aimY-currentY)*.085;
-   currentScroll+=(scrollGoal-currentScroll)*.095;
-   portrait.style.transform='perspective(1100px) translate3d('+
-     currentX.toFixed(2)+'px,'+(currentY+currentScroll).toFixed(2)+'px,0) '+
-     'rotate(-5deg) rotateY('+(currentX*.21).toFixed(2)+'deg) rotateX('+(-currentY*.22).toFixed(2)+'deg)';
-   if(Math.abs(aimX-currentX)+Math.abs(aimY-currentY)+Math.abs(scrollGoal-currentScroll)>.08)schedule();
-  }
+  const neutral='perspective(1100px) translate3d(0,0,0) rotate(-5deg) rotateX(0deg) rotateY(0deg)';
+  portrait.style.transform=neutral;
   hero.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch')return;
    const rect=hero.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
-   const x=Math.max(-1,Math.min(1,(e.clientX-rect.left)/rect.width*2-1));
-   const y=Math.max(-1,Math.min(1,(e.clientY-rect.top)/rect.height*2-1));
-   aimX=x*39;aimY=y*25;schedule();
+   const x=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));
+   const y=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));
+   portrait.style.transform='perspective(1100px) translate3d('+(x*30).toFixed(1)+'px,'+(y*21).toFixed(1)+'px,0) rotate(-5deg) rotateY('+(x*8.5).toFixed(1)+'deg) rotateX('+(-y*7).toFixed(1)+'deg)';
   },{passive:true});
-  hero.addEventListener('pointerleave',()=>{aimX=0;aimY=0;schedule()});
-  const updateScroll=()=>{
-   const rect=hero.getBoundingClientRect();
-   scrollGoal=Math.max(-34,Math.min(0,rect.top*.085));schedule();
-  };
-  addEventListener('scroll',updateScroll,{passive:true});
-  addEventListener('resize',updateScroll,{passive:true});
-  updateScroll();
+  hero.addEventListener('pointerleave',()=>{portrait.style.transform=neutral});
  }
  const ring=document.createElement('span'),dot=document.createElement('span');ring.id='gh-cursor-ring';dot.id='gh-cursor-dot';ring.setAttribute('aria-hidden','true');dot.setAttribute('aria-hidden','true');document.body.append(ring,dot);document.documentElement.classList.add('gh-custom-cursor');
  let mx=-150,my=-150,cx=-150,cy=-150,visible=false;
