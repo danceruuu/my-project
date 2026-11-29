@@ -40,8 +40,7 @@ function cardInfo(button){const wrap=button.closest('.gh-release-wrap,.gh-track-
 async function clickPlay(button){
  const title=button.dataset.title||'GHUKASI';const playing=(current?.button===button&&!audio.paused);if(playing){audio.pause();toggle.textContent='▶';button.textContent='▶';button.classList.remove('gh-playing');current.wrap.classList.remove('gh-playing');return}
  let item=getItem(title);
- if(!item&&activeRequests.has('initial')){button.textContent='…';// Search metadata is in flight; user can click again after metadata finishes.
- return}
+ if(!item&&activeRequests.has('initial')){button.textContent='…';await firstCatalogRequest;item=getItem(title)}
  if(!item&&!activeRequests.has(title)){activeRequests.add(title);
  const obj=await jsonp('https://itunes.apple.com/search?term='+encodeURIComponent('GHUKASI '+(normalize(title)==='dreams'?'Midnight Pulse':title))+'&entity=song&media=music&country=us&limit=30');
  activeRequests.delete(title);ingest(obj);item=getItem(title)}
@@ -66,7 +65,7 @@ function install(el,kind){
  const bar=document.createElement('div');bar.className='gh-play-progress';bar.innerHTML='<i></i>';wrap.append(button,bar);allButtons.add(button);button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();clickPlay(button)});
 }
 function scan(){many('.release-equal-grid > a.release-tile').forEach(x=>install(x,'release'));many('#trackgrid > a.track').forEach(x=>install(x,'track'));many('#all-tracks > a.song').forEach(x=>install(x,'song'));refresh()}
-scan();initial();
+scan();const firstCatalogRequest=initial();
 const lists=[one('#trackgrid'),one('#all-tracks')].filter(Boolean);
 for(const list of lists){const o=new MutationObserver(()=>{if(window.__ghUpdateScheduled)return;window.__ghUpdateScheduled=true;requestAnimationFrame(()=>{window.__ghUpdateScheduled=false;scan()})});o.observe(list,{childList:true})}
 audio.addEventListener('timeupdate',()=>{if(!current)return;const dur=Number.isFinite(audio.duration)?audio.duration:30;const r=dur?Math.max(0,Math.min(1,audio.currentTime/dur)):0;seek.value=String(Math.floor(r*1000));clock.textContent=minsec(audio.currentTime)+' / '+minsec(dur);current.wrap.querySelector('.gh-play-progress i')?.style.setProperty('transform','scaleX('+r+')')});
