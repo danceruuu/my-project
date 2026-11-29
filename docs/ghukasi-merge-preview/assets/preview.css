@@ -313,3 +313,19 @@ html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
 @media(prefers-reduced-motion:reduce){
  .hero-art .hero-cover.gh-portrait{transform:rotate(-5deg)!important;transition:none!important}
 }
+
+/* New verified singles: original Amazon Music artworks where available; otherwise clearly labeled neutral cover. */
+.gh-new-art .gh-new-placeholder,
+.trackimg.gh-new-art .gh-new-placeholder,
+.cover.gh-new-art .gh-new-placeholder{
+ width:100%;height:100%;min-height:120px;aspect-ratio:1;
+ display:flex;flex-direction:column;justify-content:space-between;gap:13px;
+ padding:16px 12px;border-radius:7px;
+ background:radial-gradient(circle at 74% 24%,#7053ac86,transparent 55%),linear-gradient(145deg,#222234,#0d0e15);
+ color:#f6f5f7;border:1px solid #a084ff48;overflow:hidden;
+}
+.gh-new-placeholder>span{font:800 10px/1.2 'DM Sans',sans-serif;letter-spacing:.18em;color:var(--acid,#d8ff54)}
+.gh-new-placeholder>b{font:900 clamp(13px,1.35vw,22px)/1.15 'Archivo Black',sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+#trackgrid .track[data-new="true"]{border-color:#b4ff5744!important}
+#all-tracks .song[data-new="true"]{border-color:#b4ff5744!important}
+@media(max-width:700px){.gh-new-art .gh-new-placeholder{padding:11px 8px}.gh-new-placeholder>b{font-size:13px}.gh-new-placeholder>span{font-size:8px}}
