@@ -150,3 +150,22 @@ html:not([lang="ru"]) .gh-social-footer .gh-footer-ru{display:none!important}
 .footer .footer-top.gh-social-footer>.linkset>a{display:flex!important;align-items:center!important;min-height:102px!important;padding:24px 25px!important;font-size:clamp(19px,1.7vw,25px)!important;font-weight:800!important}
 @media(max-width:800px){.footer .footer-top.gh-social-footer>.linkset{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer .footer-top.gh-social-footer>div:first-child>p{font-size:clamp(24px,4.6vw,33px)!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:87px!important;font-size:clamp(16px,2.6vw,21px)!important;padding:16px!important}}
 @media(max-width:450px){.footer .footer-top.gh-social-footer>div:first-child>p{font-size:24px!important}.footer .footer-top.gh-social-footer>.linkset{gap:9px!important}.footer .footer-top.gh-social-footer>.linkset>a{min-height:76px!important;font-size:15px!important;padding:12px!important}}
+
+/* Final color treatment: large GHUKASI footer is not plain white. Isolated preview only. */
+.footer .gh-social-footer h2{
+  background:linear-gradient(112deg,#f8f7f2 0%,#f8f7f2 39%,#d8ff54 66%,#b28aff 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important
+}
+.footer .gh-social-footer .gh-footer-ru{max-width:1120px!important}
+.footer .gh-social-footer .gh-footer-line{display:block!important;line-height:1.43!important}
+.footer .gh-social-footer .gh-footer-line-a{color:#ebeaf1!important}
+.footer .gh-social-footer .gh-footer-line-a strong{color:var(--acid,#d8ff54)!important;font-weight:900!important}
+.footer .gh-social-footer .gh-footer-line-b{color:#c9beda!important;margin-top:9px!important}
+.footer .gh-social-footer .gh-footer-line-b strong{color:#b99aff!important;font-weight:900!important}
+.footer .gh-social-footer .gh-footer-line-b b{color:var(--acid,#d8ff54)!important;font-weight:900!important;letter-spacing:.012em!important}
+.footer .gh-social-footer>div:first-child>p:not(.gh-footer-ru){
+ background:linear-gradient(115deg,#f0eef5 0%,#e2e0e9 45%,#bdabff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
+}
+@media(max-width:520px){.footer .gh-social-footer .gh-footer-line-b{margin-top:12px!important}}
