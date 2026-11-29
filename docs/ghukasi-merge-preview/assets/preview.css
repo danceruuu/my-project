@@ -427,3 +427,45 @@ body:has(#gh-music-dock.show) .gh-back-to-top{
     transform:none!important;clip-path:none!important;transition:none!important;
   }
 }
+
+/* Preview v15: always-on native return-to-top anchor, independent of JavaScript. */
+html{scroll-behavior:smooth}
+#gh-preview-top{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none}
+a.gh-back-to-top,
+a.gh-back-to-top:visited{
+  position:fixed!important;
+  right:clamp(16px,2.6vw,34px)!important;
+  bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  width:54px!important;height:54px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:1500!important;
+  border:1px solid #b9d880!important;
+  border-radius:15px!important;
+  background:#19221de8!important;
+  color:#d8ff54!important;
+  box-shadow:0 12px 36px #000b,0 0 18px #d8ff542b!important;
+  font-size:29px!important;font-weight:800!important;line-height:1!important;
+  text-decoration:none!important;
+  opacity:1!important;visibility:visible!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+a.gh-back-to-top:hover,a.gh-back-to-top:focus-visible{
+  background:#293b2e!important;color:white!important;
+  transform:translateY(-4px);
+}
+a.gh-back-to-top svg{display:block;width:25px;height:25px;pointer-events:none}
+body:has(#gh-music-dock.show) a.gh-back-to-top{
+  bottom:calc(105px + env(safe-area-inset-bottom,0px))!important;
+}
+@media(max-width:650px){
+  a.gh-back-to-top{
+    right:14px!important;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+    width:48px!important;height:48px!important;
+  }
+  body:has(#gh-music-dock.show) a.gh-back-to-top{
+    bottom:calc(105px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
