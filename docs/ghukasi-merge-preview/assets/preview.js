@@ -129,7 +129,7 @@ if(!reduce&&'IntersectionObserver' in window){
  const selector=[
   '.watch-card .watch-copy h2','.watch-card .watch-copy p','.watch-card .visual',
   '.gh-merged-head h2','.gh-merged-head .gh-merged-world','.gh-merged-intro',
-  '.gh-catalog-shell .controls','.statement .small','.statement .desc',
+  '.gh-catalog-shell .controls','.statement .small','.statement h2','.statement .desc',
   '.about-copy h2','.about-copy .name','.about-copy .copy',
   '.footer-top .section-tag','.footer-top h2','.footer .gh-footer-ru',
   '.footer .gh-footer-other','.footer .linkset','.footer-giant'
@@ -146,9 +146,9 @@ if(!reduce&&'IntersectionObserver' in window){
   for(const entry of entries){
    if(entry.isIntersecting){
     entry.target.classList.add('gh-in');
-   }else if(entry.boundingClientRect.top > window.innerHeight * .76){
-    // Reset ONLY after scrolling back above this element; reveals replay on the next downward scroll.
-    // Leave elements visible when they exit through the top to prevent flashing on the way down.
+   }else if(entry.boundingClientRect.top >= window.innerHeight * .76){
+    // Re-arm effects only when the user scrolls back above the element.
+    // The next downward entrance fades it in from blur again.
     entry.target.classList.remove('gh-in');
    }
   }
