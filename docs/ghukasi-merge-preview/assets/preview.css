@@ -329,3 +329,29 @@ html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
 #trackgrid .track[data-new="true"]{border-color:#b4ff5744!important}
 #all-tracks .song[data-new="true"]{border-color:#b4ff5744!important}
 @media(max-width:700px){.gh-new-art .gh-new-placeholder{padding:11px 8px}.gh-new-placeholder>b{font-size:13px}.gh-new-placeholder>span{font-size:8px}}
+
+/* GHUKASI preview 12: subdued music ribbon, upright portrait without neon outline. */
+.hero-art .hero-art-code{display:none!important}
+.sound-ribbon{
+ background:#1f281f!important;color:#bccd91!important;
+ border-top:1px solid #51664166!important;border-bottom:1px solid #51664166!important;
+ padding:11px 0!important;box-shadow:none!important;
+}
+.sound-ribbon .ribbon-track{
+ font-size:13px!important;letter-spacing:1.15px!important;
+ opacity:.86!important
+}
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+ border:0!important;outline:0!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.45)!important;
+ transform:translate3d(0,0,0);
+ transition:transform .20s ease-out,box-shadow .25s ease!important;
+}
+.hero-art .hero-cover.gh-portrait img{
+ animation:none!important;transform:scale(1.04)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .hero-cover.gh-portrait{transform:none!important;transition:none!important}
+}
+/* Original fog-from-blur animation stays; its .gh-in state is rearmed by preview.js on upward exit. */
