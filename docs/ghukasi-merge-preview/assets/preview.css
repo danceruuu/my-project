@@ -355,3 +355,49 @@ html[lang="ru"] .footer .gh-social-footer .gh-footer-ru{display:block!important}
  .hero-art .hero-cover.gh-portrait{transform:none!important;transition:none!important}
 }
 /* Original fog-from-blur animation stays; its .gh-in state is rearmed by preview.js on upward exit. */
+
+/* Preview v13: restore the original angled hero portrait with a slight right shift. */
+.hero-art .hero-cover.gh-portrait,
+.hero-art .hero-cover.gh-portrait:hover{
+  transform:translate3d(14px,0,0) rotate(-5deg);
+}
+@media(max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(8px,0,0) rotate(-5deg);}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(14px,0,0) rotate(-5deg)!important;}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:650px){
+  .hero-art .hero-cover.gh-portrait,
+  .hero-art .hero-cover.gh-portrait:hover{transform:translate3d(8px,0,0) rotate(-5deg)!important;}
+}
+
+/* Discreet floating scroll-to-top control; present on every test page. */
+.gh-back-to-top{
+  position:fixed;right:clamp(16px,2.4vw,32px);
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:1003;
+  display:grid;place-items:center;
+  width:52px;height:52px;
+  border:1px solid #8f8b9a9c;border-radius:16px;
+  color:#f8f7ff;background:rgba(24,23,32,.9);
+  box-shadow:0 12px 35px #0009;
+  backdrop-filter:blur(14px);
+  cursor:pointer;
+  transition:background .22s,transform .22s,border-color .22s,box-shadow .22s;
+}
+.gh-back-to-top svg{display:block;width:23px;height:23px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gh-back-to-top:hover,.gh-back-to-top:focus-visible{
+  transform:translateY(-4px);background:#383247;border-color:#d6c6fa;
+  box-shadow:0 15px 40px #000b;
+}
+body:has(#gh-music-dock.show) .gh-back-to-top{
+  bottom:calc(105px + env(safe-area-inset-bottom,0px));
+}
+@media(max-width:650px){
+  .gh-back-to-top{right:14px;bottom:calc(15px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:14px}
+  body:has(#gh-music-dock.show) .gh-back-to-top{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.gh-back-to-top{transition:none}}
