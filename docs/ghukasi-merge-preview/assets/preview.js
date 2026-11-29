@@ -5,6 +5,28 @@ document.documentElement.classList.add('gh-preview-ready');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const marker=document.createElement('div');marker.className='gh-preview-label';marker.textContent='GHUKASI · ТЕСТОВАЯ ВЕРСИЯ';document.body.append(marker);
+// DJ Grizli-inspired equalizer motion, built solely for the GHUKASI preview.
+// Different speeds/heights make the neon bars feel alive even before the user starts a preview.
+const ghEq=document.getElementById('gh-hero-eq-bars');
+const ghEqRoot=document.querySelector('.gh-hero-equalizer');
+if(ghEq&&ghEqRoot){
+ const count=window.innerWidth<620?54:window.innerWidth<1024?72:94;
+ let seed=20261129;
+ const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<count;i++){
+  const bar=document.createElement('i');
+  const wave=.46+.54*Math.abs(Math.sin(i*.31)+.33*Math.sin(i*.83));
+  const height=Math.round(14+Math.min(1,wave)*(24+random()*58));
+  bar.className='gh-eq-bar';
+  bar.style.setProperty('--bar-height',height+'px');
+  bar.style.setProperty('--bar-speed',(.47+random()*1.26).toFixed(2)+'s');
+  bar.style.setProperty('--bar-delay',(-random()*2.9).toFixed(2)+'s');
+  fragment.append(bar);
+ }
+ ghEq.append(fragment);
+}
+
 // Smooth artist portrait movement without changing the heading or the page structure.
 if(!reduce&&fine){
  const portrait=one('.hero-cover.gh-portrait');
@@ -22,6 +44,8 @@ if(!reduce&&fine){
 const normalize=s=>String(s||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
 const previews=new Map();const activeRequests=new Set();const allButtons=new Set();
 const audio=new Audio();audio.preload='none';audio.volume=.88;
+if(ghEqRoot){audio.addEventListener('play',()=>ghEqRoot.classList.add('is-playing'));for(const eventName of ['pause','ended','error'])audio.addEventListener(eventName,()=>ghEqRoot.classList.remove('is-playing'));}
+
 const dock=document.createElement('div');dock.id='gh-music-dock';dock.setAttribute('role','region');dock.setAttribute('aria-label','Плеер GHUKASI');dock.innerHTML='<img alt="Обложка GHUKASI" id="gh-dock-cover"><div class="gh-dock-text"><strong id="gh-dock-title">GHUKASI</strong><small>Превью courtesy of iTunes · <a id="gh-dock-apple" href="https://music.apple.com/us/artist/ghukasi/1852157042" target="_blank" rel="noopener noreferrer" style="color:#d8ff54;text-decoration:underline">Apple Music ↗</a></small><input id="gh-dock-seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в аудио"></div><span id="gh-dock-clock" class="gh-time">0:00 / 0:30</span><button id="gh-dock-toggle" type="button" aria-label="Пауза">❚❚</button><button class="gh-close" id="gh-dock-close" aria-label="Закрыть" type="button">✕</button>';
 document.body.append(dock);
 const seek=one('#gh-dock-seek'),toggle=one('#gh-dock-toggle'),clock=one('#gh-dock-clock');
