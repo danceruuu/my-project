@@ -1,0 +1,130 @@
+/* GHUKASI: One language choice for the complete site. Flag 🇺🇸 marks English (US). */
+(()=>{'use strict';
+const AVAILABLE=[['en','🇺🇸','EN','English (US)'],['ru','🇷🇺','RU','Русский'],['he','🇮🇱','HE','עברית'],['hy','🇦🇲','HY','Հայերեն']];
+const TEXT={
+ru:{
+bioCareerTag:"ОБРАЗОВАНИЕ / ДЕНИС ГУКАСЯН",
+bioCareerTitle:"За пределами музыки",
+bioCareerDesc:"Помимо музыки, Денис Гукасян изучал графический дизайн, математику и программирование. Это ещё одна сторона его биографии.",
+navReleases:"РЕЛИЗЫ",navCatalog:"ВСЯ МУЗЫКА",navArtist:"ОБ АРТИСТЕ",navVideos:"ВИДЕО",navHome:"ГЛАВНАЯ",navListen:"СЛУШАТЬ ↗",menu:"МЕНЮ ☰",streamSpotify:"СЛУШАТЬ В SPOTIFY ↗",backHome:"НА ГЛАВНУЮ ↗",footerTag:"GHUKASI · НЕЗАВИСИМЫЙ ЭЛЕКТРОННЫЙ АРТИСТ",
+homeTop:"<i class='top-dot'></i> ОФИЦИАЛЬНЫЙ САЙТ <b>/</b> ЭЛЕКТРОННАЯ МУЗЫКА",homeGenre:"ЭЛЕКТРОННЫЙ МУЗЫКАНТ / DEEP HOUSE / EDM",homeHeroHtml:"ТВОЯ НОЧЬ<br><em>МОЙ ЗВУК</em>",homeHeroDesc:"Мир глубокого баса, гипнотических мелодий и музыки, которая остаётся с тобой. Добро пожаловать во вселенную GHUKASI.",homeExplore:"ОТКРЫТЬ МУЗЫКУ ↗",homeBottom:"GHUKASI — НЕЗАВИСИМЫЙ ЭЛЕКТРОННЫЙ АРТИСТ",homeScroll:"ЛИСТАЙ НИЖЕ ↓",homeRibbon:"ЗВУЧАНИЕ GHUKASI",
+homeConnectTag:"02 / НА СВЯЗИ",homeConnectHtml:"НАЙДИ СВОЮ<br>ЧАСТОТУ",homeConnectDesc:"Слушай музыку там, где тебе удобно. Подписывайся на GHUKASI в официальных музыкальных сервисах и соцсетях.",homeConnectNote:"ВСЕ ШЕСТЬ ССЫЛОК ВЕДУТ НА ОФИЦИАЛЬНЫЕ СТРАНИЦЫ GHUKASI.",
+homeReleasesTag:"03 / ИЗБРАННЫЕ РЕЛИЗЫ",homeReleasesHtml:"ВКЛЮЧАЙ<br><em>ГРОМЧЕ</em>",homeReleasesDesc:"Все пять релизов GHUKASI на равных. Нажми на любую обложку, чтобы найти музыку в Spotify.",homeFeatured:"ГЛАВНЫЙ АЛЬБОМ / 2026",homeAlbumDetail:"11 ТРЕКОВ · ЦИФРОВОЙ АЛЬБОМ · HOUSE",homeAlbumCta:"ОТКРЫТЬ АЛЬБОМ ↗",homeFull:"ПОЛНАЯ ДИСКОГРАФИЯ / ВСЕ 105 ТРЕКОВ ↗",homeStatementTag:"ДРУГАЯ ЭНЕРГИЯ",homeStatementHtml:"БОЛЬШЕ ЧЕМ<br><em>РИТМ</em>",homeStatementDesc:"Бас. Чувства. Момент. Электронная музыка для мгновений, которые имеют значение.",
+homeCatalogTag:"04 / ВСЕ ТРЕКИ",homeCatalogHtml:"105 ТРЕКОВ<br><em>ОДИН МИР</em>",homeCatalogDesc:"Все 105 треков GHUKASI в одном месте. Ищи по названию или открывай по 12 треков.",homeSource:"GHUKASI / МУЗЫКА В SPOTIFY",homeApple:"СЛУШАТЬ В SPOTIFY ↗",
+homeAboutTag:"05 / ОБ АРТИСТЕ",homeAboutHtml:"ЗА КУЛИСАМИ<br><em>МУЗЫКИ</em>",homeAboutOne:"GHUKASI — музыкальный проект Дениса Гукасяна, независимого артиста электронной музыки в жанрах Deep House, Tech House, EDM и Dance. Его музыка объединяет глубокий бас, атмосферные мелодии, энергичные ритмы и запоминающиеся вокальные партии.",homeAboutTwo:"Узнай больше об артисте, его творческом пути и истории музыкального проекта GHUKASI.",homeBiography:"ПОЛНАЯ БИОГРАФИЯ ↗",homeVideoTag:"01 / ОФИЦИАЛЬНЫЙ YOUTUBE",homeVideoHtml:"ПОЧУВСТВУЙ<br><em>ЗВУК</em>",homeVideoDesc:"Смотри музыку, видео и новые релизы на официальном YouTube-канале GHUKASI.",homeVisitYoutube:"ПЕРЕЙТИ НА YOUTUBE ↗",homeFooterTag:"БУДЕМ НА СВЯЗИ",homeFooterHtml:"СЛЕДУЙ<br>ЗА ЗВУКОМ",homeFooterDesc:"Слушай музыку там, где тебе удобно. Подписывайся на GHUKASI в официальных музыкальных сервисах и соцсетях.",homeAlbumBadge:"GHUKASI / ЭЛЕКТРОННАЯ МУЗЫКА",homeArtLabel:"GHK—001 / ОБЛОЖКА РЕЛИЗА",homeAboutStamp:"GHUKASI / ОБРАЗ АРТИСТА",homeFooterSmall:"НЕЗАВИСИМЫЙ ЭЛЕКТРОННЫЙ АРТИСТ",homeToTop:"НАВЕРХ ↑",
+search:"ПОИСК ТРЕКОВ",searchPlaceholder:"Найти песню или трек...",filterAll:"ВСЕ ТРЕКИ",filterSingles:"СИНГЛЫ",filterDreams:"АЛЬБОМ DREAMS",year:"ГОД",allYears:"ВСЕ ГОДЫ",tracks:"ТРЕКОВ",singles:"СИНГЛОВ",albumTracks:"ТРЕКОВ АЛЬБОМА",tracksFound:"ТРЕКОВ НАЙДЕНО",showing:"Показано",of:"из",showMore:"ПОКАЗАТЬ ЕЩЁ",single:"Сингл",albumTrack:"Трек альбома",noResults:"Ничего не найдено",
+musicEyebrow:"ОФИЦИАЛЬНАЯ ДИСКОГРАФИЯ / GHUKASI",musicTitle:"ВСЯ<br><em>МУЗЫКА</em>",musicIntro:"Все 105 композиций GHUKASI вместе, с прямыми ссылками для прослушивания.",musicExplore:"ОТКРЫТЬ 105 ТРЕКОВ ↘",musicAllTag:"ВСЕ РЕЛИЗЫ / КОЛЛЕКЦИЯ",musicAllTitle:"НАЙДИ СВОЮ<br><em>ЧАСТОТУ</em>",musicCollection:"Найди любимый трек GHUKASI. Открывай полный каталог по 12 песен за раз.",musicSource:"Официальная дискография GHUKASI. Каждая карточка открывает трек или поиск по артисту в <a href=\"https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK\" target=\"_blank\" rel=\"noopener noreferrer\">Spotify ↗</a>. Названия песен сохранены в оригинале.",
+bioEyebrow:"ОБ АРТИСТЕ / ДЕНИС ГУКАСЯН",bioHeroTitle:"ЗА КУЛИСАМИ<br><em>ЗВУКА</em>",bioHeroDesc:"Знакомься: Денис Гукасян — GHUKASI, независимый артист электронной музыки, объединяющий мелодию, бас и эмоции.",bioRead:"УЗНАТЬ ИСТОРИЮ ↘",bioStoryTag:"01 / ИСТОРИЯ",bioStoryTitle:"СОЗДАН ИЗ<br><em>МУЗЫКИ</em>",bioAboutTitle:"Музыкант за именем GHUKASI",bioParaOne:"Денис Гукасян (также Гукасян Денис) выпускает электронную музыку под сценическим именем GHUKASI. Он независимый электронный музыкант, создающий Deep House, Tech House, EDM и Dance.",bioParaTwo:"Его звучание объединяет глубокий бас, атмосферные мелодии, энергичные танцевальные ритмы и запоминающиеся вокальные партии. Каждый трек сочетает эмоции и клубную энергию.",bioParaThree:"В официальной дискографии — альбом DREAMS и синглы Fell in Love, Adrenaline, In the Sound и Fly Away. Музыка доступна на официальных стриминговых платформах.",bioAllMusic:"ОТКРЫТЬ ВСЕ 105 ТРЕКОВ ↗",bioIdentityTag:"ЛИЧНОСТЬ АРТИСТА / GHUKASI",bioIdentityText:"Собственный музыкальный стиль и единое официальное пространство для музыки, обложек и информации об артисте.",bioMusicBrainz:"ОФИЦИАЛЬНЫЙ ПРОФИЛЬ MUSICBRAINZ ↗",bioFactArtist:"СЦЕНИЧЕСКОЕ ИМЯ",bioFactReal:"НАСТОЯЩЕЕ ИМЯ",bioFactGenre:"ЖАНРЫ",bioVisualTag:"02 / ВИЗУАЛЬНЫЙ МИР",bioVisualTitle:"МИР<br><em>GHUKASI</em>",bioVisualIntro:"Официальная графика артиста и обложки музыки из открытых профилей GHUKASI.",bioVisualProfile:"Официальное изображение артиста",bioVisualChannel:"Изображение канала",bioVisualAlbum:"Официальная обложка альбома",bioVisualNote:"Это подтверждённые изображения профилей и обложки, а не личные портретные фотографии.",bioConnectTag:"03 / ОФИЦИАЛЬНЫЕ КАНАЛЫ",bioConnectTitle:"ОСТАВАЙСЯ<br><em>НА СВЯЗИ</em>",bioConnectDesc:"Подписывайся на GHUKASI и открывай официальные релизы, профили и видео."
+},
+he:{
+bioCareerTag:"השכלה / דניס גוקסיאן",
+bioCareerTitle:"מעבר למוזיקה",
+bioCareerDesc:"לצד המוזיקה, דניס גוקסיאן למד עיצוב גרפי, מתמטיקה ותכנות. זהו צד נוסף בסיפורו.",
+navHome:"דף הבית",navReleases:"יצירות",navCatalog:"כל המוזיקה",navArtist:"על האמן",navVideos:"וידאו",navListen:"להאזנה ↗",menu:"תפריט ☰",streamSpotify:"להאזנה בספוטיפיי ↗",backHome:"חזרה לדף הבית ↗",footerTag:"GHUKASI · אמן מוזיקה אלקטרונית עצמאי",
+homeTop:"<i class='top-dot'></i> האתר הרשמי <b>/</b> מוזיקה אלקטרונית",homeGenre:"אמן מוזיקה אלקטרונית / DEEP HOUSE / EDM",homeHeroHtml:"הלילה שלך<br><em>הסאונד שלי</em>",homeHeroDesc:"עולם של באסים עמוקים, מלודיות מהפנטות ומוזיקה שנשארת איתך. ברוכים הבאים לעולם הצלילים של GHUKASI.",homeExplore:"לגלות את המוזיקה ↗",homeBottom:"GHUKASI — אמן אלקטרוני עצמאי",homeScroll:"גללו כדי לגלות ↓",homeRibbon:"הסאונד של GHUKASI",
+homeConnectTag:"02 / מתחברים",homeConnectHtml:"למצוא את<br>התדר",homeConnectDesc:"לא משנה איפה אתם מאזינים, המוזיקה איתכם. עקבו אחרי GHUKASI בפלטפורמות הסטרימינג וברשתות החברתיות הרשמיות.",homeConnectNote:"כל ששת הקישורים מובילים לפרופילים הרשמיים של GHUKASI.",
+homeReleasesTag:"03 / יצירות נבחרות",homeReleasesHtml:"להגביר<br><em>את הווליום</em>",homeReleasesDesc:"חמש יצירות של GHUKASI מוצגות באופן שווה. לחצו על כל עטיפה כדי למצוא את המוזיקה בספוטיפיי.",homeFeatured:"האלבום הנבחר / 2026",homeAlbumDetail:"11 רצועות · אלבום דיגיטלי · האוס",homeAlbumCta:"לגלות את האלבום ↗",homeFull:"דיסקוגרפיה מלאה / כל 105 הרצועות ↗",homeStatementTag:"אנרגיה מסוג אחר",homeStatementHtml:"יותר<br><em>מקצב</em>",homeStatementDesc:"הבאס. הרגש. הרגע. מוזיקה אלקטרונית לרגעים החשובים.",
+homeCatalogTag:"04 / כל הרצועות",homeCatalogHtml:"105 רצועות<br><em>עולם אחד</em>",homeCatalogDesc:"כל 105 הרצועות של GHUKASI במקום אחד. חפשו לפי שם או הציגו 12 נוספות בכל פעם.",homeSource:"GHUKASI / מוזיקה בספוטיפיי",homeApple:"להאזנה ב-SPOTIFY ↗",
+homeAboutTag:"05 / על האמן",homeAboutHtml:"מאחורי<br><em>הצליל</em>",homeAboutOne:"GHUKASI (דניס גוקסיאן) הוא אמן מוזיקה אלקטרונית עצמאי היוצר דיפ האוס, טק האוס, EDM ודאנס. המוזיקה שלו משלבת באסים עמוקים, מלודיות אווירתיות, מקצבים אנרגטיים ומנגינות קליטות.",homeAboutTwo:"גלו את האדם שמאחורי המוזיקה, את דרכו ואת הסיפור של GHUKASI.",homeBiography:"ביוגרפיה מלאה ↗",homeVideoTag:"01 / ערוץ YOUTUBE הרשמי",homeVideoHtml:"לראות<br><em>את הצליל</em>",homeVideoDesc:"גלו מוזיקה, סרטונים ויצירות בערוץ היוטיוב הרשמי של GHUKASI.",homeVisitYoutube:"לעבור ליוטיוב ↗",homeFooterTag:"נשארים בקשר",homeFooterHtml:"לעקוב<br>אחרי הצליל",homeFooterDesc:"גלו מוזיקה חדשה והתחברו בפלטפורמה המועדפת עליכם.",homeAlbumBadge:"GHUKASI / מוזיקה אלקטרונית",homeArtLabel:"GHK—001 / עטיפת היצירה",homeAboutStamp:"GHUKASI / הזהות החזותית",homeFooterSmall:"אמן מוזיקה אלקטרונית עצמאי",homeToTop:"חזרה למעלה ↑",
+search:"חיפוש שירים",searchPlaceholder:"חיפוש שירים...",filterAll:"כל הרצועות",filterSingles:"סינגלים",filterDreams:"האלבום DREAMS",year:"שנה",allYears:"כל השנים",tracks:"רצועות",singles:"סינגלים",albumTracks:"רצועות אלבום",tracksFound:"רצועות נמצאו",showing:"מוצגות",of:"מתוך",showMore:"הצג עוד",single:"סינגל",albumTrack:"רצועת אלבום",noResults:"לא נמצאו רצועות",
+musicEyebrow:"דיסקוגרפיה רשמית / GHUKASI",musicTitle:"כל<br><em>המוזיקה</em>",musicIntro:"כל 105 הרצועות של GHUKASI יחד, עם קישורים ישירים להאזנה.",musicExplore:"לגלות 105 רצועות ↘",musicAllTag:"כל היצירות / האוסף",musicAllTitle:"למצוא את<br><em>התדר שלך</em>",musicCollection:"מצאו את הרצועה האהובה עליכם של GHUKASI. גלו את הקטלוג בקבוצות של 12 שירים.",musicSource:"הדיסקוגרפיה הרשמית של GHUKASI. כל כרטיס שיר פותח את הרצועה או חיפוש ממוקד לפי האמן ב-<a href=\"https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK\" target=\"_blank\" rel=\"noopener noreferrer\">Spotify ↗</a>. שמות היצירות נשמרים כפי שפורסמו.",
+bioEyebrow:"על האמן / דניס גוקסיאן",bioHeroTitle:"מאחורי<br><em>הצליל</em>",bioHeroDesc:"הכירו את דניס גוקסיאן — GHUKASI, אמן מוזיקה אלקטרונית עצמאי המחבר בין מלודיה, באס ורגש.",bioRead:"לקרוא את הסיפור ↘",bioStoryTag:"01 / הסיפור",bioStoryTitle:"עשוי<br><em>ממוזיקה</em>",bioAboutTitle:"צליל ייחודי ועצמאי",bioParaOne:"GHUKASI הוא שמו האמנותי של דניס גוקסיאן, אמן עצמאי היוצר מוזיקה אלקטרונית בסגנונות דיפ האוס, טק האוס, EDM ודאנס.",bioParaTwo:"הסאונד שלו משלב באסים עמוקים, מלודיות אווירתיות, קצבי דאנס אנרגטיים והוקים קליטים. כל רצועה מחברת רגש מלודי עם אנרגיית מועדונים.",bioParaThree:"הקטלוג הרשמי שלו כולל את האלבום DREAMS וסינגלים כמו Fell in Love, Adrenaline, In the Sound ו-Fly Away. אפשר להאזין להם בשירותי הסטרימינג הרשמיים.",bioAllMusic:"לגלות את כל 105 הרצועות ↗",bioIdentityTag:"זהות האמן / GHUKASI",bioIdentityText:"זהות מוזיקלית עצמאית, סאונד אלקטרוני ייחודי ומקום רשמי אחד למוזיקה, לעטיפות ולמידע על האמן.",bioMusicBrainz:"הפרופיל הרשמי ב-MUSICBRAINZ ↗",bioFactArtist:"שם במה",bioFactReal:"שם אמיתי",bioFactGenre:"סגנונות",bioVisualTag:"02 / העולם החזותי",bioVisualTitle:"האמנות של<br><em>GHUKASI</em>",bioVisualIntro:"תמונות רשמיות של האמן ועטיפות מוזיקה מהפרופילים הציבוריים של GHUKASI.",bioVisualProfile:"תמונת האמן הרשמית",bioVisualChannel:"תמונת הערוץ הרשמית",bioVisualAlbum:"עטיפת אלבום רשמית",bioVisualNote:"אלו תמונות פרופיל ועטיפות מאומתות, לא תמונות פורטרט אישיות.",bioConnectTag:"03 / ערוצים רשמיים",bioConnectTitle:"נשארים<br><em>בקשר</em>",bioConnectDesc:"עקבו אחרי GHUKASI וגלו יצירות, פרופילים וסרטונים רשמיים."
+},
+hy:{
+bioCareerTag:"ԿՐԹՈՒԹՅՈՒՆ / ԴԵՆԻՍ ՂՈՒԿԱՍՅԱՆ",
+bioCareerTitle:"Երաժշտությունից դուրս",
+bioCareerDesc:"Երաժշտությունից բացի Դենիս Ղուկասյանը ուսումնասիրել է գրաֆիկական դիզայն, մաթեմատիկա և ծրագրավորում։ Սա նրա կենսագրության մեկ այլ կողմն է։",
+navHome:"ԳԼԽԱՎՈՐ",navReleases:"ԹՈՂԱՐԿՈՒՄՆԵՐ",navCatalog:"ԱՄԲՈՂՋ ԵՐԱԺՇՏՈՒԹՅՈՒՆԸ",navArtist:"ԱՐՏԻՍՏԻ ՄԱՍԻՆ",navVideos:"ՏԵՍԱՆՅՈՒԹԵՐ",navListen:"ԼՍԵԼ ՀԻՄԱ ↗",menu:"ՄԵՆՅՈՒ ☰",streamSpotify:"ԼՍԵԼ SPOTIFY-ՈՒՄ ↗",backHome:"ԴԵՊԻ ԳԼԽԱՎՈՐ ↗",footerTag:"GHUKASI · ԱՆԿԱԽ ԷԼԵԿՏՐՈՆԱՅԻՆ ԱՐՏԻՍՏ",
+homeTop:"<i class='top-dot'></i> ՊԱՇՏՈՆԱԿԱՆ ԿԱՅՔ <b>/</b> ԷԼԵԿՏՐՈՆԱՅԻՆ ԵՐԱԺՇՏՈՒԹՅՈՒՆ",homeGenre:"ԷԼԵԿՏՐՈՆԱՅԻՆ ԵՐԱԺՇՏՈՒԹՅԱՆ ԱՐՏԻՍՏ / DEEP HOUSE / EDM",homeHeroHtml:"ՔՈ ԳԻՇԵՐԸ<br><em>ԻՄ ՀՆՉՅՈՒՆԸ</em>",homeHeroDesc:"Խոր բասերի, հիպնոսացնող մեղեդիների ու հիշվող երգերի աշխարհ։ Բարի գալուստ GHUKASI-ի հնչյունային աշխարհ։",homeExplore:"ԲԱՑԱՀԱՅՏԵԼ ԵՐԱԺՇՏՈՒԹՅՈՒՆԸ ↗",homeBottom:"GHUKASI — ԱՆԿԱԽ ԷԼԵԿՏՐՈՆԱՅԻՆ ԱՐՏԻՍՏ",homeScroll:"ԹԵՐԹԻՐ ՆԵՐՔԵՎ ↓",homeRibbon:"GHUKASI-Ի ՀՆՉՅՈՒՆԸ",
+homeConnectTag:"02 / ԿԱՊ",homeConnectHtml:"ԳՏԻՐ ՔՈ<br>ԱԼԻՔԸ",homeConnectDesc:"Ուր էլ երաժշտություն լսես, այն քեզ հետ է։ Հետևիր GHUKASI-ին պաշտոնական երաժշտական հարթակներում և սոցցանցերում։",homeConnectNote:"ԲՈԼՈՐ ՎԵՑ ՀՂՈՒՄՆԵՐԸ ՏԱՆՈՒՄ ԵՆ GHUKASI-Ի ՊԱՇՏՈՆԱԿԱՆ ԷՋԵՐ։",
+homeReleasesTag:"03 / ԸՆՏՐՎԱԾ ԹՈՂԱՐԿՈՒՄՆԵՐ",homeReleasesHtml:"ՄԻԱՑՐՈՒ<br><em>ԲԱՐՁՐ</em>",homeReleasesDesc:"GHUKASI-ի հինգ թողարկումները ներկայացված են հավասարապես։ Սեղմիր ցանկացած շապիկի վրա՝ Spotify-ում երաժշտությունը գտնելու համար։",homeFeatured:"ԳԼԽԱՎՈՐ ԱԼԲՈՄ / 2026",homeAlbumDetail:"11 ԵՐԳ · ԹՎԱՅԻՆ ԱԼԲՈՄ · HOUSE",homeAlbumCta:"ԲԱՑԵԼ ԱԼԲՈՄԸ ↗",homeFull:"ԱՄԲՈՂՋ ԵՐԳԱՑԱՆԿԸ / 105 ԵՐԳ ↗",homeStatementTag:"ԱՅԼ ԷՆԵՐԳԻԱ",homeStatementHtml:"ԱՎԵԼԻՆ, ՔԱՆ<br><em>ՌԻԹՄԸ</em>",homeStatementDesc:"Բասը։ Զգացումը։ Պահը։ Էլեկտրոնային երաժշտություն՝ կարևոր պահերի համար։",
+homeCatalogTag:"04 / ԲՈԼՈՐ ԵՐԳԵՐԸ",homeCatalogHtml:"105 ԵՐԳ<br><em>ՄԵԿ ԱՇԽԱՐՀ</em>",homeCatalogDesc:"GHUKASI-ի բոլոր 105 երգերը մեկ տեղում։ Փնտրիր ըստ անվանման կամ բացիր 12-ական երգ։",homeSource:"GHUKASI / ԵՐԱԺՇՏՈՒԹՅՈՒՆ SPOTIFY-ՈՒՄ",homeApple:"ԼՍԵԼ SPOTIFY-ՈՒՄ ↗",
+homeAboutTag:"05 / ԱՐՏԻՍՏԻ ՄԱՍԻՆ",homeAboutHtml:"ՀՆՉՅՈՒՆԻ<br><em>ՀԵՏԵՎՈՒՄ</em>",homeAboutOne:"GHUKASI-ն (Դենիս Ղուկասյան) անկախ էլեկտրոնային երաժշտության արտիստ է, որը ստեղծագործում է Deep House, Tech House, EDM և Dance ժանրերում։ Նրա երաժշտությունը միավորում է խոր բաս, մթնոլորտային մեղեդիներ, եռանդուն ռիթմեր և հիշվող վոկալային հատվածներ։",homeAboutTwo:"Բացահայտիր երաժշտության հետևում կանգնած արտիստին, նրա ստեղծագործական ուղին և GHUKASI-ի պատմությունը։",homeBiography:"ԱՄԲՈՂՋ ԿԵՆՍԱԳՐՈՒԹՅՈՒՆԸ ↗",homeVideoTag:"01 / ՊԱՇՏՈՆԱԿԱՆ YOUTUBE",homeVideoHtml:"ՏԵՍ<br><em>ՀՆՉՅՈՒՆԸ</em>",homeVideoDesc:"Դիտիր երաժշտությունն ու տեսանյութերը GHUKASI-ի պաշտոնական YouTube ալիքում։",homeVisitYoutube:"ԲԱՑԵԼ YOUTUBE-Ը ↗",homeFooterTag:"ՄՆԱՆՔ ԿԱՊԻ ՄԵՋ",homeFooterHtml:"ՀԵՏԵՎԻՐ<br>ՀՆՉՅՈՒՆԻՆ",homeFooterDesc:"Բացահայտիր նոր երաժշտություն և հետևիր քեզ հարմար հարթակում։",homeAlbumBadge:"GHUKASI / ԷԼԵԿՏՐՈՆԱՅԻՆ ԵՐԱԺՇՏՈՒԹՅՈՒՆ",homeArtLabel:"GHK—001 / ՇԱՊԻԿԻ ՊԱՏԿԵՐ",homeAboutStamp:"GHUKASI / ԱՐՏԻՍՏԻ ԿԵՐՊԱՐԸ",homeFooterSmall:"ԱՆԿԱԽ ԷԼԵԿՏՐՈՆԱՅԻՆ ԱՐՏԻՍՏ",homeToTop:"ԴԵՊԻ ՎԵՐ ↑",
+search:"ԵՐԳԵՐԻ ՈՐՈՆՈՒՄ",searchPlaceholder:"Որոնել երգեր...",filterAll:"ԲՈԼՈՐ ԵՐԳԵՐԸ",filterSingles:"ՍԻՆԳԼՆԵՐ",filterDreams:"DREAMS ԱԼԲՈՄԸ",year:"ՏԱՐԻ",allYears:"ԲՈԼՈՐ ՏԱՐԻՆԵՐԸ",tracks:"ԵՐԳ",singles:"ՍԻՆԳԼ",albumTracks:"ԱԼԲՈՄԻ ԵՐԳ",tracksFound:"ԵՐԳ ԳՏՆՎԵՑ",showing:"Ցուցադրվում է",of:"ից",showMore:"ՑՈՒՅՑ ՏԱԼ ԵՎՍ",single:"Սինգլ",albumTrack:"Ալբոմի երգ",noResults:"Երգեր չեն գտնվել",
+musicEyebrow:"ՊԱՇՏՈՆԱԿԱՆ ԵՐԳԱՑԱՆԿ / GHUKASI",musicTitle:"ԱՄԲՈՂՋ<br><em>ԵՐԱԺՇՏՈՒԹՅՈՒՆԸ</em>",musicIntro:"GHUKASI-ի բոլոր 105 երգերը մեկ տեղում՝ յուրաքանչյուրի լսելու ուղիղ հղումով։",musicExplore:"ԲԱՑԱՀԱՅՏԵԼ 105 ԵՐԳ ↘",musicAllTag:"ԲՈԼՈՐ ԹՈՂԱՐԿՈՒՄՆԵՐԸ / ՀԱՎԱՔԱԾՈՒ",musicAllTitle:"ԳՏԻՐ ՔՈ<br><em>ԱԼԻՔԸ</em>",musicCollection:"Գտիր GHUKASI-ի քո սիրելի երգը։ Դիտիր ամբողջ երգացանկը՝ յուրաքանչյուր անգամ 12 երգ։",musicSource:"GHUKASI-ի պաշտոնական երգացանկը։ Յուրաքանչյուր երգ բացում է Spotify-ի համապատասխան երգը կամ որոնումը՝ ըստ արտիստի։ <a href=\"https://open.spotify.com/artist/4vx3ca1O8XIwfsjQe1ZlTK\" target=\"_blank\" rel=\"noopener noreferrer\">Spotify ↗</a>։ Երգերի անունները պահպանվել են բնօրինակ ձևով։",
+bioEyebrow:"ԱՐՏԻՍՏԻ ՄԱՍԻՆ / ԴԵՆԻՍ ՂՈՒԿԱՍՅԱՆ",bioHeroTitle:"ՀՆՉՅՈՒՆԻ<br><em>ՀԵՏԵՎՈՒՄ</em>",bioHeroDesc:"Ծանոթացիր Դենիս Ղուկասյանի՝ GHUKASI-ի հետ։ Նա անկախ էլեկտրոնային երաժշտության արտիստ է, որը միավորում է մեղեդին, բասն ու զգացմունքները։",bioRead:"ԿԱՐԴԱԼ ՊԱՏՄՈՒԹՅՈՒՆԸ ↘",bioStoryTag:"01 / ՊԱՏՄՈՒԹՅՈՒՆ",bioStoryTitle:"ՍՏԵՂԾՎԱԾ<br><em>ԵՐԱԺՇՏՈՒԹՅՈՒՆԻՑ</em>",bioAboutTitle:"Սեփական հնչողություն",bioParaOne:"GHUKASI-ն Դենիս Ղուկասյանի բեմական անունն է։ Նա անկախ արտիստ է, որը ստեղծագործում է Deep House, Tech House, EDM և Dance ժանրերում։",bioParaTwo:"Նրա երաժշտությունը միավորում է խոր բաս, մթնոլորտային մեղեդիներ, եռանդուն պարային ռիթմեր և հիշվող վոկալային մոտիվներ։ Յուրաքանչյուր երգ համադրում է զգացմունքն ու ակումբային էներգիան։",bioParaThree:"Նրա պաշտոնական երգացանկում են DREAMS ալբոմն ու Fell in Love, Adrenaline, In the Sound և Fly Away սինգլները։ Երաժշտությունը հասանելի է պաշտոնական հարթակներում։",bioAllMusic:"ԲԱՑԵԼ ԲՈԼՈՐ 105 ԵՐԳԵՐԸ ↗",bioIdentityTag:"ԱՐՏԻՍՏԻ ԻՆՔՆՈՒԹՅՈՒՆ / GHUKASI",bioIdentityText:"Սեփական երաժշտական ոճ և մեկ պաշտոնական հարթակ՝ երաժշտության, շապիկների և արտիստի մասին տեղեկությունների համար։",bioMusicBrainz:"MUSICBRAINZ-Ի ՊԱՇՏՈՆԱԿԱՆ ԷՋԸ ↗",bioFactArtist:"ԲԵՄԱԿԱՆ ԱՆՈՒՆ",bioFactReal:"ԻՐԱԿԱՆ ԱՆՈՒՆ",bioFactGenre:"ԺԱՆՐԵՐ",bioVisualTag:"02 / ՎԻԶՈՒԱԼ ԱՇԽԱՐՀ",bioVisualTitle:"GHUKASI-Ի<br><em>ԱՇԽԱՐՀԸ</em>",bioVisualIntro:"Արտիստի պաշտոնական պատկերներն ու երաժշտական շապիկները GHUKASI-ի բաց պրոֆիլներից։",bioVisualProfile:"Արտիստի պաշտոնական նկարը",bioVisualChannel:"Ալիքի պաշտոնական նկարը",bioVisualAlbum:"Ալբոմի պաշտոնական շապիկը",bioVisualNote:"Սրանք հաստատված պրոֆիլային պատկերներ և շապիկներ են, ոչ թե անձնական դիմանկարներ։",bioConnectTag:"03 / ՊԱՇՏՈՆԱԿԱՆ ՀԱՐԹԱԿՆԵՐ",bioConnectTitle:"ՄՆԱՆՔ<br><em>ԿԱՊԻ ՄԵՋ</em>",bioConnectDesc:"Հետևիր GHUKASI-ին և բացահայտիր պաշտոնական երգերը, պրոֆիլներն ու տեսանյութերը։"
+}
+};
+const HOME={
+'.header nav a[href="#music"]':'navReleases','.header nav a[href="#catalog"]':'navCatalog','.header nav a[href="#bio"]':'navArtist','.header nav a[href="#video"]':'navVideos','.header-cta':'navListen','.mobile-menu summary':'menu','.mobile-panel a[href="#music"]':'navReleases','.mobile-panel a[href="#catalog"]':'navCatalog','.mobile-panel a[href="#bio"]':'navArtist','.mobile-panel a[href="#video"]':'navVideos',
+'.hero-topline span:first-child':'homeTop','.hero-copy .eyebrow':'homeGenre','.hero-copy h1':'homeHeroHtml','.hero-copy .description':'homeHeroDesc','.hero-buttons .primary':'homeExplore','.hero-buttons .hero-spotify':'streamSpotify','.hero-buttons .hero-youtube':'homeVisitYoutube','.hero-bottom span':'homeBottom','.hero-bottom .scroll':'homeScroll',
+'.platform-top .section-tag':'homeConnectTag','.platform-top h2':'homeConnectHtml','.platform-top p':'homeConnectDesc','.platform-note':'homeConnectNote',
+'.releases-head .section-tag':'homeReleasesTag','.releases-head h2':'homeReleasesHtml','.releases-head .aside':'homeReleasesDesc','.release-lead .eyebrow':'homeFeatured','.release-lead .detail':'homeAlbumDetail','.release-lead .link-pill':'homeAlbumCta','.releases-action a':'homeFull',
+'.statement .small':'homeStatementTag','.statement h2':'homeStatementHtml','.statement .desc':'homeStatementDesc',
+'.catalog-head .section-tag':'homeCatalogTag','.catalog-head h2':'homeCatalogHtml','.catalog-head .catalog-caption':'homeCatalogDesc','.catalog .controls label[for="search"]':'search','#search':'searchPlaceholder','.filters button[data-type="all"]':'filterAll','.filters button[data-type="single"]':'filterSingles','.filters button[data-type="album"]':'filterDreams','#year option[value="all"]':'allYears','.catalog-bottom span':'homeSource','.catalog-bottom a':'homeApple',
+'.about-copy .section-tag':'homeAboutTag','.about-copy h2':'homeAboutHtml','.about-copy .copy:not(.ru)':'homeAboutOne','.about-copy .copy.ru':'homeAboutTwo','.about-links .primary':'homeBiography',
+'.watch-copy .section-tag':'homeVideoTag','.watch-copy h2':'homeVideoHtml','.watch-copy p':'homeVideoDesc','.watch-copy .btn':'homeVisitYoutube','.hero-label':'homeAlbumBadge','.hero-art-code':'homeArtLabel','.about-art .art-stamp':'homeAboutStamp','.footer-bottom span:nth-child(2)':'homeFooterSmall','.footer-top .section-tag':'homeFooterTag','.footer-top h2':'homeFooterHtml','.footer-bottom a[href="#top"]':'homeToTop'};
+const HTML_KEYS=new Set(['homeTop','homeHeroHtml','homeConnectHtml','homeReleasesHtml','homeStatementHtml','homeCatalogHtml','homeAboutHtml','homeVideoHtml','homeFooterHtml']);
+const originals=new WeakMap();
+let lang='en';
+function register(el,kind,key){
+ const attr=kind==='html'?'data-i18n-html':kind==='placeholder'?'data-i18n-placeholder':'data-i18n';
+ if(!el.hasAttribute('data-i18n')&&!el.hasAttribute('data-i18n-html')&&!el.hasAttribute('data-i18n-placeholder'))el.setAttribute(attr,key);
+}
+function initLabels(){
+ if(document.querySelector('.hero-word'))for(const [selector,key] of Object.entries(HOME))document.querySelectorAll(selector).forEach(el=>register(el,key==='searchPlaceholder'?'placeholder':HTML_KEYS.has(key)?'html':'text',key));
+ for(const el of document.querySelectorAll('.ribbon-track span'))if(el.textContent==='THE SOUND OF GHUKASI')register(el,'text','homeRibbon');
+ for(const el of document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-placeholder]'))originals.set(el,{html:el.innerHTML,text:el.textContent,placeholder:el.getAttribute('placeholder')});
+ for(const el of document.querySelectorAll('.release-tile small,.track small,.song small'))originals.set(el,{text:el.textContent});
+}
+function value(k){return TEXT[lang]?.[k]??null;}
+function updateDynamic(){
+ const results=document.querySelector('#results,#count');
+ const more=document.querySelector('#load-more-tracks,#load-more');
+ const showing=document.querySelector('#catalog-showing,#shown-count');
+ if(!results||!more||!showing)return;
+ const n=parseInt(results.textContent.match(/\d+/)?.[0]??'0',10);
+ const cards=[...document.querySelectorAll('.track,.song')];
+ const visible=cards.filter(el=>!el.hidden).length;
+ const rem=Math.max(0,n-visible);
+ const word=(key,en)=>value(key)??en;
+ results.textContent=lang==='en'?n+' TRACKS FOUND':n+' '+word('tracksFound','TRACKS FOUND');
+ showing.textContent=n===0?word('noResults','No tracks found'):word('showing','Showing')+' '+visible+' '+word('of','of')+' '+n+' '+(lang==='en'?'tracks':'');
+ if(rem>0)more.innerHTML=word('showMore','SHOW')+' '+Math.min(12,rem)+(lang==='en'?' MORE':'')+' <span aria-hidden="true">↓</span>';
+ for(const el of cards){
+   const meta=el.querySelector('small');
+   if(!meta)continue;
+   const src=originals.get(meta)?.text??meta.textContent;
+   if(lang==='en'){meta.textContent=src;continue;}
+   meta.textContent=src.replace(/\bSingle\b/gi,word('single','Single')).replace(/\bAlbum track\b/gi,word('albumTrack','Album track')).replace(/\bAlbum\b/gi,word('albumTrack','Album track'));
+ }
+}
+const langsHtml=AVAILABLE.map(([id,flag,,label])=>'<button type="button" role="option" aria-selected="false" data-lang="'+id+'"><span class="flag">'+flag+'</span><span class="language-label">'+label+'</span></button>').join('');
+function addPicker(){
+ const header=document.querySelector('.header-right');if(!header||header.querySelector('.lang-control'))return;
+ const el=document.createElement('div');el.className='lang-control';el.innerHTML='<button class="lang-current" type="button" aria-label="Change website language" aria-expanded="false" aria-haspopup="listbox"><span class="flag">🇺🇸</span><span class="short">EN</span><span class="chevron">⌄</span></button><div class="lang-options" role="listbox" aria-label="Choose language" hidden>'+langsHtml+'</div>';
+ const mobile=header.querySelector('.mobile-menu');if(mobile)header.insertBefore(el,mobile);else header.appendChild(el);
+ const trigger=el.querySelector('.lang-current'),options=el.querySelector('.lang-options');
+ function close(){options.hidden=true;trigger.setAttribute('aria-expanded','false');}
+ trigger.addEventListener('click',()=>{const opening=options.hidden;options.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));});
+ for(const b of options.querySelectorAll('button'))b.addEventListener('click',()=>{selectLanguage(b.dataset.lang);close();});
+ document.addEventListener('click',e=>{if(!el.contains(e.target))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+}
+function selectLanguage(code,save=true){
+ if(!AVAILABLE.some(x=>x[0]===code))code='en';
+ lang=code;document.documentElement.lang=code==='en'?'en-US':code;document.documentElement.dir=code==='he'?'rtl':'ltr';
+ if(save)try{localStorage.setItem('ghukasi-language-v1',code);}catch(_){}
+ for(const el of document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-placeholder]')){
+  const original=originals.get(el);if(!original)continue;
+  const html=el.getAttribute('data-i18n-html'),place=el.getAttribute('data-i18n-placeholder'),key=html??place??el.getAttribute('data-i18n');
+  const newValue=code==='en'?null:value(key);
+  if(place)el.setAttribute('placeholder',newValue??original.placeholder??'');
+  else if(html)el.innerHTML=newValue??original.html;
+  else el.textContent=newValue??original.text;
+ }
+ const current=AVAILABLE.find(x=>x[0]===code);
+ const picker=document.querySelector('.lang-control');
+ if(picker){picker.querySelector('.lang-current .flag').textContent=current[1];picker.querySelector('.lang-current .short').textContent=current[2];picker.querySelectorAll('.lang-options button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===code)));}
+ for(const x of document.querySelectorAll('.release-tile .tile-body small'))x.textContent='2026';
+ updateDynamic();
+}
+function start(){
+ initLabels();addPicker();
+ let initial='en';
+ try{const inUrl=new URL(location.href).searchParams.get('lang');initial=AVAILABLE.some(x=>x[0]===inUrl)?inUrl:(localStorage.getItem('ghukasi-language-v1')??'en');}catch(_){}
+ selectLanguage(initial,false);
+ window.GHUKASI_I18N={updateDynamic,getLanguage:()=>lang,setLanguage:selectLanguage};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
