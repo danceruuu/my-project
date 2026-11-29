@@ -37,7 +37,7 @@ if(!reduce&&fine){
  const portrait=one('.hero-cover.gh-portrait');
  const hero=one('.hero');
  if(portrait&&hero){
-  const neutral='translate3d('+(window.innerWidth<=650?8:14)+'px,0,0) rotate(-5deg)';
+  const neutral='translate3d('+(window.innerWidth<=650?20:52)+'px,0,0) rotate(-5deg)';
   portrait.style.transform=neutral;
   hero.addEventListener('pointermove',e=>{
    if(e.pointerType==='touch')return;
@@ -45,7 +45,7 @@ if(!reduce&&fine){
    if(!rect.width||!rect.height)return;
    const x=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));
    const y=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));
-   portrait.style.transform='translate3d('+((window.innerWidth<=650?8:14)+x*22).toFixed(1)+'px,'+(y*16).toFixed(1)+'px,0) rotate(-5deg)';
+   portrait.style.transform='translate3d('+((window.innerWidth<=650?20:52)+x*22).toFixed(1)+'px,'+(y*16).toFixed(1)+'px,0) rotate(-5deg)';
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{portrait.style.transform=neutral});
  }
@@ -121,7 +121,7 @@ if(!reduce&&'IntersectionObserver' in window){
  const selector=[
   '.watch-card .watch-copy h2','.watch-card .watch-copy p','.watch-card .visual',
   '.gh-merged-head h2','.gh-merged-head .gh-merged-world','.gh-merged-intro',
-  '.gh-catalog-shell .controls','.statement .small','.statement h2','.statement .desc',
+  '.gh-catalog-shell .controls','.statement .small','.statement .desc',
   '.about-copy h2','.about-copy .name','.about-copy .copy',
   '.footer-top .section-tag','.footer-top h2','.footer .gh-footer-ru',
   '.footer .gh-footer-other','.footer .linkset','.footer-giant'
